@@ -107,6 +107,10 @@ return {
 	{
 		"folke/lazydev.nvim",
 		ft = "lua",
-		opts = {},
+		opts = {
+			library = {
+				{ path = "${3rd}/love2d/library", words = { "love%." } },
+			},
+		},
 	},
 }

@@ -77,6 +77,12 @@ vim.o.showmode = using_vscode
 -- Show a line for max line length
 vim.opt.colorcolumn = "100"
 
+-- Default indentation: 4 spaces (vim-sleuth overrides per file when it can detect)
+vim.o.expandtab = true
+vim.o.tabstop = 4
+vim.o.shiftwidth = 4
+vim.o.softtabstop = 4
+
 -- [[ Basic Keymaps ]]
 
 -- Keymaps for better default experience
