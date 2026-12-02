@@ -1,12 +1,10 @@
-local using_vscode = vim.g.vscode ~= nil
-
 return {
 	{ "numToStr/Comment.nvim", opts = {} },
 	"tpope/vim-sleuth",
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		main = "ibl",
-		cond = not using_vscode,
+		cond = not vim.g.vscode,
 		opts = {
 			indent = {
 				char = "│",

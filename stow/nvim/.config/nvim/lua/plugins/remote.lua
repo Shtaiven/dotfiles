@@ -1,3 +1,14 @@
+-- Prompt for an ssh destination and run `:<cmd> ssh://<dest>`.
+local function prompt_ssh(cmd)
+	return function()
+		vim.ui.input({ prompt = cmd .. " ssh://user@host: ssh://" }, function(dest)
+			if dest and dest ~= "" and dest ~= "ssh://" then
+				vim.cmd(cmd .. " " .. dest)
+			end
+		end)
+	end
+end
+
 return {
 	"chipsenkbeil/distant.nvim",
 	branch = "v0.3",
@@ -17,29 +28,9 @@ return {
 		end
 	end,
 	keys = {
-		{
-			"<leader>rc",
-			function()
-				vim.ui.input({ prompt = "DistantConnect ssh://user@host: ssh://" }, function(dest)
-					if dest and dest ~= "" and dest ~= "ssh://" then
-						vim.cmd("DistantConnect " .. dest)
-					end
-				end)
-			end,
-			desc = "Remote connect",
-		},
+		{ "<leader>rc", prompt_ssh("DistantConnect"), desc = "Remote connect" },
 		{ "<leader>ro", "<cmd>DistantOpen<cr>", desc = "Remote open file" },
-		{
-			"<leader>rl",
-			function()
-				vim.ui.input({ prompt = "DistantLaunch ssh://user@host: ssh://" }, function(dest)
-					if dest and dest ~= "" and dest ~= "ssh://" then
-						vim.cmd("DistantLaunch " .. dest)
-					end
-				end)
-			end,
-			desc = "Remote launch server",
-		},
+		{ "<leader>rl", prompt_ssh("DistantLaunch"), desc = "Remote launch server" },
 		{ "<leader>re", "<cmd>DistantShell<cr>", desc = "Remote shell" },
 		{ "<leader>rf", "<cmd>DistantSearch<cr>", desc = "Remote find/grep" },
 		{ "<leader>r!", "<cmd>DistantSpawn<cr>", desc = "Remote run command" },

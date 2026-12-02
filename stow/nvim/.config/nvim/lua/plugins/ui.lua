@@ -1,14 +1,17 @@
-local using_vscode = vim.g.vscode ~= nil
-
 return {
 	{
 		"nvim-lualine/lualine.nvim",
-		cond = not using_vscode,
+		cond = not vim.g.vscode,
 		config = function()
 			local c = vim.fn["gruvbox_material#get_configuration"]()
 			local p = vim.fn["gruvbox_material#get_palette"](c.background, c.foreground, c.colors_override)
 
 			local mid = { bg = p.bg_statusline2[1], fg = p.fg1[1] }
+			-- shared by the buffer and tab pills in the tabline
+			local pill_colors = {
+				active = { fg = p.bg0[1], bg = p.blue[1], gui = "bold" },
+				inactive = { fg = p.fg1[1], bg = p.bg_statusline3[1] },
+			}
 
 			require("lualine").setup({
 				options = {
@@ -47,10 +50,7 @@ return {
 							"buffers",
 							separator = { left = "", right = "" },
 							padding = { left = 1, right = 1 },
-							buffers_color = {
-								active = { fg = p.bg0[1], bg = p.blue[1], gui = "bold" },
-								inactive = { fg = p.fg1[1], bg = p.bg_statusline3[1] },
-							},
+							buffers_color = pill_colors,
 							draw_empty = true,
 							symbols = { alternate_file = "" },
 							filetype_names = { oil = "Oil" },
@@ -60,10 +60,7 @@ return {
 						{
 							"tabs",
 							separator = { left = "", right = "" },
-							tabs_color = {
-								active = { fg = p.bg0[1], bg = p.blue[1], gui = "bold" },
-								inactive = { fg = p.fg1[1], bg = p.bg_statusline3[1] },
-							},
+							tabs_color = pill_colors,
 						},
 					},
 				},
@@ -72,17 +69,11 @@ return {
 				},
 			})
 
-			vim.api.nvim_create_autocmd("DirChanged", {
-				callback = function()
-					require("lualine").refresh()
-				end,
-			})
-
-			-- lualine only refreshes the tabline on its 1s timer or the events in
-			-- options.refresh.events, none of which cover a buffer being deleted. Without this,
-			-- a closed buffer (e.g. the oil buffer cleaned up after opening a file from it)
-			-- keeps rendering as a gray inactive tabline entry for up to a second.
-			vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
+			-- lualine only refreshes on its 1s timer or the events in options.refresh.events,
+			-- which cover neither a cwd change (shown in lualine_b) nor a buffer being deleted.
+			-- Without this, a closed buffer (e.g. the oil buffer cleaned up after opening a
+			-- file from it) keeps rendering as a gray inactive tabline entry for up to a second.
+			vim.api.nvim_create_autocmd({ "DirChanged", "BufDelete", "BufWipeout" }, {
 				callback = function()
 					vim.schedule(function()
 						require("lualine").refresh()

@@ -6,6 +6,26 @@ local function git_root()
 	return root
 end
 
+local function project_files()
+	return { cwd = git_root(), fd_opts = "--hidden" }
+end
+
+local function home_files()
+	return { cwd = "~", fd_opts = "--hidden" }
+end
+
+local function in_git_root()
+	return { cwd = git_root() }
+end
+
+-- Keymap callback that runs fzf-lua picker `name`. `opts` is a function so
+-- values like the git root are computed when the key is pressed.
+local function fzf(name, opts)
+	return function()
+		require("fzf-lua")[name](opts and opts())
+	end
+end
+
 return {
 	{
 		"ibhagwan/fzf-lua",
@@ -15,130 +35,28 @@ return {
 		-- in git.lua) can lazy-load this plugin; `keys` alone would not.
 		cmd = "FzfLua",
 		keys = {
-			{
-				"<leader><space>",
-				function()
-					require("fzf-lua").files({ cwd = git_root(), fd_opts = "--hidden" })
-				end,
-				desc = "Find Files",
-			},
-			{
-				"<leader>/",
-				function()
-					require("fzf-lua").lgrep_curbuf()
-				end,
-				desc = "[/] Fuzzily search in current buffer",
-			},
-			{
-				"<leader>ff",
-				function()
-					require("fzf-lua").files({ cwd = git_root(), fd_opts = "--hidden" })
-				end,
-				desc = "[F]ind [F]iles",
-			},
-			{
-				"<leader>fF",
-				function()
-					require("fzf-lua").files({ cwd = "~", fd_opts = "--hidden" })
-				end,
-				desc = "[F]ind [F]iles from home",
-			},
-			{
-				"<leader>fr",
-				function()
-					require("fzf-lua").oldfiles()
-				end,
-				desc = "[F]ind [R]ecent files",
-			},
-			{
-				"<leader>fb",
-				function()
-					require("fzf-lua").buffers()
-				end,
-				desc = "[F]ind [B]uffers",
-			},
-			{
-				"<leader>fh",
-				function()
-					require("fzf-lua").helptags()
-				end,
-				desc = "[F]ind [H]elp",
-			},
-			{
-				"<leader>fw",
-				function()
-					require("fzf-lua").grep_cword({ cwd = git_root() })
-				end,
-				desc = "[F]ind current [W]ord",
-			},
-			{
-				"<leader>fg",
-				function()
-					require("fzf-lua").live_grep({ cwd = git_root() })
-				end,
-				desc = "[F]ind by [G]rep",
-			},
-			{
-				"<leader>fd",
-				function()
-					require("fzf-lua").diagnostics_workspace()
-				end,
-				desc = "[F]ind [D]iagnostics",
-			},
-			{
-				"<leader>fk",
-				function()
-					require("fzf-lua").keymaps()
-				end,
-				desc = "[F]ind [K]eymaps",
-			},
-			{
-				"<leader>f:",
-				function()
-					require("fzf-lua").command_history()
-				end,
-				desc = "[F]ind command history",
-			},
-			{
-				'<leader>f"',
-				function()
-					require("fzf-lua").registers()
-				end,
-				desc = "[F]ind registers",
-			},
-			{
-				"<leader>fp",
-				function()
-					require("fzf-lua").resume()
-				end,
-				desc = "[F]ind [P]revious (resume)",
-			},
-			{
-				"<leader>fz",
-				function()
-					require("fzf-lua").zoxide()
-				end,
-				desc = "[F]ind [Z]oxide directory",
-			},
-			{
-				"<leader>gc",
-				function()
-					require("fzf-lua").git_commits()
-				end,
-				desc = "[G]it [C]ommits",
-			},
-			{
-				"<leader>gS",
-				function()
-					require("fzf-lua").git_status()
-				end,
-				desc = "[G]it [S]tatus",
-			},
+			{ "<leader><space>", fzf("files", project_files), desc = "Find Files" },
+			{ "<leader>/", fzf("lgrep_curbuf"), desc = "[/] Fuzzily search in current buffer" },
+			{ "<leader>ff", fzf("files", project_files), desc = "[F]ind [F]iles" },
+			{ "<leader>fF", fzf("files", home_files), desc = "[F]ind [F]iles from home" },
+			{ "<leader>fr", fzf("oldfiles"), desc = "[F]ind [R]ecent files" },
+			{ "<leader>fb", fzf("buffers"), desc = "[F]ind [B]uffers" },
+			{ "<leader>fh", fzf("helptags"), desc = "[F]ind [H]elp" },
+			{ "<leader>fw", fzf("grep_cword", in_git_root), desc = "[F]ind current [W]ord" },
+			{ "<leader>fg", fzf("live_grep", in_git_root), desc = "[F]ind by [G]rep" },
+			{ "<leader>fd", fzf("diagnostics_workspace"), desc = "[F]ind [D]iagnostics" },
+			{ "<leader>fk", fzf("keymaps"), desc = "[F]ind [K]eymaps" },
+			{ "<leader>f:", fzf("command_history"), desc = "[F]ind command history" },
+			{ '<leader>f"', fzf("registers"), desc = "[F]ind registers" },
+			{ "<leader>fp", fzf("resume"), desc = "[F]ind [P]revious (resume)" },
+			{ "<leader>fz", fzf("zoxide"), desc = "[F]ind [Z]oxide directory" },
+			{ "<leader>gc", fzf("git_commits"), desc = "[G]it [C]ommits" },
+			{ "<leader>gS", fzf("git_status"), desc = "[G]it [S]tatus" },
 		},
 		config = function()
 			local function dir_or_edit(selected, opts)
 				local path = require("fzf-lua").path.entry_to_file(selected[1], opts).path
-				if vim.fn.isdirectory(path) == 1 then
+				if path and vim.fn.isdirectory(path) == 1 then
 					require("oil").open(path)
 				else
 					require("fzf-lua").actions.file_edit(selected, opts)
@@ -189,11 +107,7 @@ return {
 	},
 	{
 		"refractalize/oil-git-status.nvim",
-
-		dependencies = {
-			"stevearc/oil.nvim",
-		},
-
-		config = true,
+		dependencies = { "stevearc/oil.nvim" },
+		opts = {},
 	},
 }

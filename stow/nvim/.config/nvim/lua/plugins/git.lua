@@ -30,13 +30,17 @@ return {
 				changedelete = { text = "~" },
 			},
 			on_attach = function(bufnr)
-				local gs = package.loaded.gitsigns
-				local map = function(keys, func, desc)
+				local gs = require("gitsigns")
+				local function map(keys, func, desc)
 					vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
 				end
 
-				map("]h", gs.next_hunk, "Next [H]unk")
-				map("[h", gs.prev_hunk, "Prev [H]unk")
+				map("]h", function()
+					gs.nav_hunk("next")
+				end, "Next [H]unk")
+				map("[h", function()
+					gs.nav_hunk("prev")
+				end, "Prev [H]unk")
 				map("<leader>gl", gs.preview_hunk, "[G]it [L]ine diff")
 				map("<leader>gh", gs.stage_hunk, "[G]it stage [H]unk")
 				map("<leader>gu", gs.undo_stage_hunk, "[G]it [U]ndo stage hunk")

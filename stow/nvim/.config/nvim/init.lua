@@ -30,14 +30,14 @@ local using_vscode = vim.g.vscode ~= nil
 -- [[ Setting options ]]
 -- See `:help vim.o`
 
--- Set highlight on search
+-- Don't keep search matches highlighted
 vim.o.hlsearch = false
 
 -- Hide the command line
 vim.go.cmdheight = 0
 
 -- Make line numbers default
-vim.wo.number = true
+vim.o.number = true
 
 -- Show relative line numbers
 vim.o.relativenumber = true
@@ -57,7 +57,7 @@ vim.o.smartcase = true
 
 -- Decrease update time
 vim.o.updatetime = 250
-vim.wo.signcolumn = "yes"
+vim.o.signcolumn = "yes"
 
 -- Set colorscheme options
 vim.o.termguicolors = true
@@ -75,7 +75,7 @@ end)
 vim.o.showmode = using_vscode
 
 -- Show a line for max line length
-vim.opt.colorcolumn = "100"
+vim.o.colorcolumn = "100"
 
 -- Default indentation: 4 spaces (vim-sleuth overrides per file when it can detect)
 vim.o.expandtab = true
@@ -210,8 +210,8 @@ local BIG_FILE_LINES = 20000
 vim.api.nvim_create_autocmd("BufReadPre", {
 	group = big_file_group,
 	callback = function(ev)
-		local ok, stat = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(ev.buf))
-		if ok and stat and stat.size > BIG_FILE_BYTES then
+		local stat = vim.uv.fs_stat(vim.api.nvim_buf_get_name(ev.buf))
+		if stat and stat.size > BIG_FILE_BYTES then
 			vim.b[ev.buf].big_file = true
 		end
 	end,
@@ -222,12 +222,10 @@ vim.api.nvim_create_autocmd("BufReadPre", {
 vim.api.nvim_create_autocmd("FileType", {
 	group = big_file_group,
 	callback = function(ev)
-		if not vim.b[ev.buf].big_file and vim.api.nvim_buf_line_count(ev.buf) > BIG_FILE_LINES then
-			vim.b[ev.buf].big_file = true
-		end
-		if not vim.b[ev.buf].big_file then
+		if not (vim.b[ev.buf].big_file or vim.api.nvim_buf_line_count(ev.buf) > BIG_FILE_LINES) then
 			return
 		end
+		vim.b[ev.buf].big_file = true
 		vim.treesitter.stop(ev.buf)
 		-- fall back to the ftplugin's indentexpr (e.g. GetLuaIndent())
 		vim.bo[ev.buf].indentexpr = ""
@@ -236,101 +234,63 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.hl.on_yank()`
-local highlight_group = vim.api.nvim_create_augroup("YankHighlight", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
+	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
 	callback = function()
 		vim.hl.on_yank()
 	end,
-	group = highlight_group,
-	pattern = "*",
 })
 
 -- VSCode settings
 if using_vscode then
 	local vscode = require("vscode")
+	local function action(name)
+		return function()
+			vscode.action(name)
+		end
+	end
+	local function action_in_insert(name)
+		return function()
+			vscode.with_insert(function()
+				vscode.action(name)
+			end)
+		end
+	end
 
 	-- use vscode notification subsystem
 	vim.notify = vscode.notify
 
 	-- make editor.action.addSelectionToNextFindMatch work correctly in any mode
-	vim.keymap.set({ "n", "x", "i" }, "<C-d>", function()
-		vscode.with_insert(function()
-			vscode.action("editor.action.addSelectionToNextFindMatch")
-		end)
-	end)
+	vim.keymap.set({ "n", "x", "i" }, "<C-d>", action_in_insert("editor.action.addSelectionToNextFindMatch"))
 
 	-- make editor.action.refactor work correctly on the selection and support snippet manipulation after entering VSCode snippet mode
-	vim.keymap.set({ "n", "x" }, "<leader>r", function()
-		vscode.with_insert(function()
-			vscode.action("editor.action.refactor")
-		end)
-	end)
+	vim.keymap.set({ "n", "x" }, "<leader>r", action_in_insert("editor.action.refactor"))
 
-	-- LSP equivalents
-	vim.keymap.set("n", "gd", function()
-		vscode.action("editor.action.revealDefinition")
-	end, { desc = "[G]oto [D]efinition" })
-	vim.keymap.set("n", "gr", function()
-		vscode.action("editor.action.goToReferences")
-	end, { desc = "[G]oto [R]eferences" })
-	vim.keymap.set("n", "gI", function()
-		vscode.action("editor.action.goToImplementation")
-	end, { desc = "[G]oto [I]mplementation" })
-	vim.keymap.set("n", "gD", function()
-		vscode.action("editor.action.peekDeclaration")
-	end, { desc = "[G]oto [D]eclaration" })
-	vim.keymap.set("n", "K", function()
-		vscode.action("editor.action.showHover")
-	end, { desc = "Hover Documentation" })
-	vim.keymap.set("n", "<leader>ca", function()
-		vscode.action("editor.action.quickFix")
-	end, { desc = "[C]ode [A]ction" })
-	vim.keymap.set("n", "<leader>cr", function()
-		vscode.action("editor.action.rename")
-	end, { desc = "[C]ode [R]ename" })
-	vim.keymap.set("n", "<leader>cf", function()
-		vscode.action("editor.action.formatDocument")
-	end, { desc = "[C]ode [F]ormat" })
-	vim.keymap.set("n", "<leader>cl", function()
-		vscode.action("workbench.action.showCommands")
-	end, { desc = "[C]ommand palette" })
-
-	-- Diagnostics
-	vim.keymap.set("n", "]d", function()
-		vscode.action("editor.action.marker.nextInFiles")
-	end, { desc = "Next diagnostic" })
-	vim.keymap.set("n", "[d", function()
-		vscode.action("editor.action.marker.prevInFiles")
-	end, { desc = "Prev diagnostic" })
-	vim.keymap.set("n", "]e", function()
-		vscode.action("editor.action.marker.nextInFiles")
-	end, { desc = "Next error" })
-	vim.keymap.set("n", "[e", function()
-		vscode.action("editor.action.marker.prevInFiles")
-	end, { desc = "Prev error" })
-
-	-- Find (fzf-lua equivalents)
-	vim.keymap.set("n", "<leader><space>", function()
-		vscode.action("workbench.action.quickOpen")
-	end, { desc = "Find Files" })
-	vim.keymap.set("n", "<leader>ff", function()
-		vscode.action("workbench.action.quickOpen")
-	end, { desc = "[F]ind [F]iles" })
-	vim.keymap.set("n", "<leader>fg", function()
-		vscode.action("workbench.action.findInFiles")
-	end, { desc = "[F]ind by [G]rep" })
-	vim.keymap.set("n", "<leader>fw", function()
-		vscode.action("workbench.action.findInFiles")
-	end, { desc = "[F]ind current [W]ord" })
-	vim.keymap.set("n", "<leader>fb", function()
-		vscode.action("workbench.action.showAllEditors")
-	end, { desc = "[F]ind [B]uffers" })
-	vim.keymap.set("n", "<leader>fe", function()
-		vscode.action("workbench.view.explorer")
-	end, { desc = "[F]ile [E]xplorer" })
-	vim.keymap.set("n", "<leader>fd", function()
-		vscode.action("workbench.actions.view.problems")
-	end, { desc = "[F]ind [D]iagnostics" })
+	for _, m in ipairs({
+		-- LSP equivalents
+		{ "gd", "editor.action.revealDefinition", "[G]oto [D]efinition" },
+		{ "gr", "editor.action.goToReferences", "[G]oto [R]eferences" },
+		{ "gI", "editor.action.goToImplementation", "[G]oto [I]mplementation" },
+		{ "gD", "editor.action.peekDeclaration", "[G]oto [D]eclaration" },
+		{ "K", "editor.action.showHover", "Hover Documentation" },
+		{ "<leader>ca", "editor.action.quickFix", "[C]ode [A]ction" },
+		{ "<leader>cr", "editor.action.rename", "[C]ode [R]ename" },
+		{ "<leader>cf", "editor.action.formatDocument", "[C]ode [F]ormat" },
+		{ "<leader>cl", "workbench.action.showCommands", "[C]ommand palette" },
+		-- Diagnostics
+		{ "]d", "editor.action.marker.nextInFiles", "Next diagnostic" },
+		{ "[d", "editor.action.marker.prevInFiles", "Prev diagnostic" },
+		{ "]e", "editor.action.marker.nextInFiles", "Next error" },
+		{ "[e", "editor.action.marker.prevInFiles", "Prev error" },
+		-- Find (fzf-lua equivalents)
+		{ "<leader><space>", "workbench.action.quickOpen", "Find Files" },
+		{ "<leader>ff", "workbench.action.quickOpen", "[F]ind [F]iles" },
+		{ "<leader>fg", "workbench.action.findInFiles", "[F]ind by [G]rep" },
+		{ "<leader>fw", "workbench.action.findInFiles", "[F]ind current [W]ord" },
+		{ "<leader>fb", "workbench.action.showAllEditors", "[F]ind [B]uffers" },
+		{ "<leader>fe", "workbench.view.explorer", "[F]ile [E]xplorer" },
+		{ "<leader>fd", "workbench.actions.view.problems", "[F]ind [D]iagnostics" },
+	}) do
+		vim.keymap.set("n", m[1], action(m[2]), { desc = m[3] })
+	end
 end
-
--- vim: ts=2 sts=2 sw=2 et
