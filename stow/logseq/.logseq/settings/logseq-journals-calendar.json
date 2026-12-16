@@ -9,5 +9,6 @@
   "keepOpenOnSelect": false,
   "showWeekNumbers": false,
   "showIsoWeeknumbers": false,
-  "disabled": false
+  "disabled": false,
+  "disabled-since": 1793797063696
 }

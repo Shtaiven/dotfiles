@@ -1,5 +1,6 @@
 {
+  "disabled": true,
   "ui": "kennedy",
   "darkMode": "auto",
-  "disabled": false
+  "disabled-since": 1793797062108
 }

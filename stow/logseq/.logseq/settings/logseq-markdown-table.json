@@ -1,4 +1,5 @@
 {
+  "disabled": true,
   "keyboardShortcut": "mod+shift+t",
-  "disabled": false
+  "disabled-since": 1793797052393
 }

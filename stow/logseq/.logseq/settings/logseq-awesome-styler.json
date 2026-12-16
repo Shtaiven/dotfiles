@@ -69,7 +69,8 @@
     "backgroundURLLight": "",
     "backgroundURLDark": "",
     "contentWideMaxWidth": "100%",
-    "contentMaxWidth": "1100px"
+    "contentMaxWidth": "1100px",
+    "disabled": true
   },
   "presetCustom2": {
     "fontContentName": "Fira Sans (theme default)",
@@ -287,5 +288,6 @@
   "rightSidebarWidth": "420px",
   "otherHeading": null,
   "featureUpdaterEnabled": true,
-  "disabled": false
+  "disabled": false,
+  "disabled-since": 1793797050826
 }

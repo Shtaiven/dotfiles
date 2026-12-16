@@ -1,4 +1,5 @@
 {
+  "disabled": true,
   "contentHeading": null,
   "contentTasks": true,
   "todayQueriesColumns": "1",
@@ -9,5 +10,5 @@
   "contentMermaid": true,
   "otherHeading": null,
   "pluginUpdateNotify": true,
-  "disabled": false
+  "disabled-since": 1793797060232
 }

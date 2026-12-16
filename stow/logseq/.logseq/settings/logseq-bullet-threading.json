@@ -2,5 +2,6 @@
   "width": "1px",
   "customColor": false,
   "color": "#d4be98",
-  "disabled": false
+  "disabled": false,
+  "disabled-since": 1793797054436
 }

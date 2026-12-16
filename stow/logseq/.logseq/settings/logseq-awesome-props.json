@@ -1,4 +1,5 @@
 {
+  "disabled": true,
   "hideHeading": null,
   "hideDotProps": true,
   "hideSetOfProps": "propToHide,propAnother,color,hidetitle,banner",
@@ -81,5 +82,5 @@
   "iconsPropsPage": "awesome-props-icons",
   "otherHeading": null,
   "pluginUpdateNotify": true,
-  "disabled": false
+  "disabled-since": 1793797057539
 }

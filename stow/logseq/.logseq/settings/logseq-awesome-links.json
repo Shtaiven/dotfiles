@@ -1,4 +1,5 @@
 {
+  "disabled": true,
   "promoAwesomeStyler": false,
   "externalHeading": null,
   "faviconsEnabled": true,
@@ -16,5 +17,5 @@
   "otherHeading": null,
   "fixLowContrast": false,
   "featureUpdaterEnabled": true,
-  "disabled": false
+  "disabled-since": 1793797058948
 }
