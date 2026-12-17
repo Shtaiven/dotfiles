@@ -1,10 +1,11 @@
 (
     order: [
-        CpuUsage,
         MemoryUsage,
+        CpuUsage,
         NetworkUsage,
         DiskUsage,
         GpuInfo,
         CpuTemp,
+        SystemLoad,
     ],
 )
