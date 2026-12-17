@@ -21,6 +21,14 @@ toolbarview.undershoot-top scrolledwindow > undershoot.top {
   background: none;
 }
 
+/* Tab corners: fully rounded (pill), like COSMIC's radius_xl; libadwaita's
+ * default is 9px. Oversized radii clamp to half the tab height. The tabboxchild
+ * is the wrapper that draws the keyboard focus ring. */
+tabbar tab,
+tabbar tabbox > tabboxchild {
+  border-radius: 160px;
+}
+
 /* Selected tab: accent background (palette 4) with the terminal background as
  * text. Keep in sync with themes/gruvbox-material-dark. */
 @define-color tab_selected_bg #7daea3;
@@ -29,6 +37,7 @@ toolbarview.undershoot-top scrolledwindow > undershoot.top {
 tabbar tab:selected {
   background-color: @tab_selected_bg;
   color: @tab_selected_fg;
+  font-weight: bold;
 }
 tabbar tab:selected:hover {
   background-color: shade(@tab_selected_bg, 1.08);
