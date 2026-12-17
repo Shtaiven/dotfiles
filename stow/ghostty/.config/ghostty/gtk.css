@@ -20,3 +20,19 @@ toolbarview.undershoot-top scrolledwindow > undershoot.top {
   box-shadow: none;
   background: none;
 }
+
+/* Selected tab: accent background (palette 4) with the terminal background as
+ * text. Keep in sync with themes/gruvbox-material-dark. */
+@define-color tab_selected_bg #7daea3;
+@define-color tab_selected_fg #101010;
+
+tabbar tab:selected {
+  background-color: @tab_selected_bg;
+  color: @tab_selected_fg;
+}
+tabbar tab:selected:hover {
+  background-color: shade(@tab_selected_bg, 1.08);
+}
+tabbar tab:selected:active {
+  background-color: shade(@tab_selected_bg, 0.92);
+}
