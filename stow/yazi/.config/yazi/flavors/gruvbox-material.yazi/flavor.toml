@@ -5,15 +5,19 @@
 # terminal's ANSI colours and so already follows the palette.
 # Selected in ../../theme.toml; rebuild the generated part with scripts/yazi-flavor.
 
-# Mode pill in the bottom-left corner (NOR / SEL / UNS + hovered file size):
-# text in the terminal background colour instead of the low-contrast default.
+# Status bar pills, in lualine's gruvbox-material colours so yazi's bar matches
+# nvim's: *_main = lualine section a (mode / location), *_alt = section b.
+# Hex, not ANSI names: grey2 and bg_statusline3 aren't in the terminal palette.
+# Backgrounds from nvim's lualine_{a,b}_{normal,visual,replace} highlight groups;
+# text in Ghostty's background (#101010) and foreground (#d4be98).
+#   NOR = normal (grey2), SEL = visual (red), UNS = replace (yellow)
 [mode]
-normal_main = { fg = "#101010", bg = "blue", bold = true }
-normal_alt  = { fg = "#101010", bg = "gray" }
-select_main = { fg = "#101010", bg = "red", bold = true }
-select_alt  = { fg = "#101010", bg = "gray" }
-unset_main  = { fg = "#101010", bg = "red", bold = true }
-unset_alt   = { fg = "#101010", bg = "gray" }
+normal_main = { fg = "#101010", bg = "#a89984", bold = true }
+normal_alt  = { fg = "#d4be98", bg = "#504945" }
+select_main = { fg = "#101010", bg = "#ea6962", bold = true }
+select_alt  = { fg = "#d4be98", bg = "#504945" }
+unset_main  = { fg = "#101010", bg = "#d8a657", bold = true }
+unset_alt   = { fg = "#d4be98", bg = "#504945" }
 
 # Status bar pills: rounded outer caps and a ▓▒░ fade between sections, like
 # lualine (stow/nvim/.../plugins/ui.lua) and the starship prompt. sep_left.close
