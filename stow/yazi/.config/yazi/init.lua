@@ -11,6 +11,12 @@ require("git"):setup({
 -- Only its first line is shown, so the two-line prompt fits.
 require("starship"):setup()
 
+-- full-border.yazi: rounded borders around every column instead of plain
+-- `│` dividers, matching the rounded pills. Colour: theme [mgr] border_style.
+require("full-border"):setup({
+	set = "rounded",
+})
+
 -- Status bar pills like nvim's lualine: a ▓▒░ fade between sections (theme's
 -- [status] separators), but rounded caps on the outer ends. Yazi uses
 -- sep_left.close both between mode and size and after size, so the outer

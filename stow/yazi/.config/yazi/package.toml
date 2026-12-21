@@ -8,5 +8,10 @@ use = "Rolv-Apneseth/starship"
 rev = "db3526e"
 hash = "31bd1e023226858a6dbb683b54eff1ba"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:full-border"
+rev = "67cefda"
+hash = "17ebde15c4349f90aedbc45984b98db2"
+
 [flavor]
 deps = []
