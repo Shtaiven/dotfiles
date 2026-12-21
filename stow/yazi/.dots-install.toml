@@ -1,0 +1,58 @@
+description = "yazi file manager: config, keymap and the gruvbox-material flavor"
+
+[[program]]
+name = "yazi"
+bin = ["yazi", "ya"]
+pixi = "yazi"
+note = "the `y` wrapper in tools.sh cds to yazi's last directory on quit"
+
+[[program]]
+name = "ffmpeg"
+pixi = "ffmpeg"
+optional = true
+note = "video thumbnails"
+
+[[program]]
+name = "7zip"
+bin = ["7zz", "7z"]
+pixi = "7zip"
+optional = true
+note = "archive previews and extraction"
+
+[[program]]
+name = "poppler"
+bin = ["pdftoppm"]
+pixi = "poppler"
+optional = true
+note = "PDF previews"
+
+[[program]]
+name = "imagemagick"
+bin = ["magick"]
+pixi = "imagemagick"
+optional = true
+note = "previews for HEIC, JPEG XL and fonts"
+
+[[program]]
+name = "resvg"
+pixi = "resvg"
+optional = true
+note = "SVG previews"
+
+[[program]]
+name = "jq"
+pixi = "jq"
+optional = true
+note = "JSON previews"
+
+[[command]]
+name = "gruvbox-material flavor"
+run = "$DOTFILES_DIR/scripts/yazi-flavor"
+check_cmd = "$DOTFILES_DIR/scripts/yazi-flavor --check"
+requires = ["python3", "yazi"]
+note = "rebuilds flavors/gruvbox-material.yazi when yazi was upgraded or the Ghostty palette changed (icon rules follow yazi's defaults; fetches them from GitHub)"
+
+[[warning]]
+name = "tmux image passthrough"
+message = "image previews inside tmux need `set -g allow-passthrough on`; install the tmux package or add it to your tmux.conf"
+when_cmd = "[ -e ~/.tmux.conf ] && ! grep -q 'allow-passthrough on' ~/.tmux.conf"

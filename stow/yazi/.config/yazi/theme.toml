@@ -1,0 +1,8 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# Colours come from the gruvbox-material flavor in flavors/gruvbox-material.yazi.
+# Anything set below overrides the flavor.
+# https://yazi-rs.github.io/docs/configuration/theme
+
+[flavor]
+dark  = "gruvbox-material"
+light = "gruvbox-material"

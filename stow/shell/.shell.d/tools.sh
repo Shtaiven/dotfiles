@@ -210,6 +210,20 @@ if command -v nnn >/dev/null 2>&1; then
 	alias nnn='nnn -d -e -C'
 fi
 
+# yazi: `y` opens it and cds to its last directory on quit (plain `yazi` doesn't)
+if command -v yazi >/dev/null 2>&1; then
+	y() {
+		local tmp cwd
+		tmp=$(mktemp -t yazi-cwd.XXXXXX)
+		command yazi "$@" --cwd-file="$tmp"
+		IFS= read -r -d '' cwd <"$tmp"
+		if [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+			builtin cd -- "$cwd" || echo "y: can't cd to $cwd" >&2
+		fi
+		rm -f -- "$tmp"
+	}
+fi
+
 # default prompt (ubuntu-style) as fallback before starship
 if [ -n "$BASH_VERSION" ]; then
 	PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '

@@ -1,0 +1,9 @@
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+# Keys added on top of the defaults (`prepend_keymap` wins over a default
+# binding on the same key). Press `~` or F1 in yazi for the full list.
+# https://yazi-rs.github.io/docs/configuration/keymap
+
+[[mgr.prepend_keymap]]
+on   = ["g", "d"]
+run  = "cd ~/.dotfiles"
+desc = "Go to dotfiles"

@@ -1,0 +1,17 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+# Only overrides of the defaults. Full reference:
+# https://yazi-rs.github.io/docs/configuration/yazi
+
+[mgr]
+ratio          = [1, 3, 4] # parent : current : preview column widths
+sort_by        = "natural" # file2 before file10
+sort_dir_first = true
+linemode       = "size"    # extra info right of each entry: none | size | btime | mtime | permissions | owner
+show_hidden    = false     # toggle with `.`
+scrolloff      = 5
+
+[preview]
+wrap       = "no"
+tab_size   = 4
+max_width  = 1200 # bigger image previews than the 600x900 default
+max_height = 1600
