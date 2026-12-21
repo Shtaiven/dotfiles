@@ -7,3 +7,35 @@
 on   = ["g", "d"]
 run  = "cd ~/.dotfiles"
 desc = "Go to dotfiles"
+
+# smart-enter.yazi: Enter goes into a folder instead of opening it in $EDITOR;
+# files still open as usual.
+[[mgr.prepend_keymap]]
+on   = "<Enter>"
+run  = "plugin smart-enter"
+desc = "Enter the child directory, or open the file"
+
+# toggle-pane.yazi: give the whole window to the preview, and back.
+[[mgr.prepend_keymap]]
+on   = "T"
+run  = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview pane"
+
+# smart-filter.yazi: live filter that enters a lone matching directory and
+# opens the file on Enter.
+[[mgr.prepend_keymap]]
+on   = "F"
+run  = "plugin smart-filter"
+desc = "Smart filter"
+
+# jump-to-char.yazi: vim's f<char>; replaces the default `f` filter (use F).
+[[mgr.prepend_keymap]]
+on   = "f"
+run  = "plugin jump-to-char"
+desc = "Jump to char"
+
+# vcs-files.yazi: list the git-changed files of the repo (`g c` stays ~/.config).
+[[mgr.prepend_keymap]]
+on   = ["g", "s"]
+run  = "plugin vcs-files"
+desc = "Show Git file changes"

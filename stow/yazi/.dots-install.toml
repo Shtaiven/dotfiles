@@ -58,9 +58,9 @@ message = "image previews inside tmux need `set -g allow-passthrough on`; instal
 when_cmd = "[ -e ~/.tmux.conf ] && ! grep -q 'allow-passthrough on' ~/.tmux.conf"
 
 [[command]]
-name = "yazi plugins (git, starship, full-border)"
+name = "yazi plugins (git, starship, full-border, smart-enter, toggle-pane, smart-filter, jump-to-char, vcs-files)"
 run = "ya pkg install"
-check_cmd = "d=${XDG_CONFIG_HOME:-$HOME/.config}/yazi/plugins; [ -f $d/git.yazi/main.lua ] && [ -f $d/starship.yazi/main.lua ] && [ -f $d/full-border.yazi/main.lua ]"
+check_cmd = "d=${XDG_CONFIG_HOME:-$HOME/.config}/yazi/plugins; [ -f $d/git.yazi/main.lua ] && [ -f $d/starship.yazi/main.lua ] && [ -f $d/full-border.yazi/main.lua ] && [ -f $d/smart-enter.yazi/main.lua ] && [ -f $d/toggle-pane.yazi/main.lua ] && [ -f $d/smart-filter.yazi/main.lua ] && [ -f $d/jump-to-char.yazi/main.lua ] && [ -f $d/vcs-files.yazi/main.lua ]"
 requires = ["ya", "git"]
 note = "fetches the plugins pinned in package.toml; init.lua and yazi.toml set them up"
 
