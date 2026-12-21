@@ -1,7 +1,9 @@
 return {
 	"folke/noice.nvim",
 	cond = not vim.g.vscode,
-	event = "VeryLazy",
+	-- load at startup: with VeryLazy, startup warnings get wiped before noice shows them
+	lazy = false,
+	priority = 1000,
 	dependencies = { "MunifTanjim/nui.nvim" },
 	keys = {
 		{ "<leader>nh", "<cmd>Noice history<cr>", desc = "[N]otification [H]istory" },
