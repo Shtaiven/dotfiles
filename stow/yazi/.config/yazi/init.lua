@@ -46,3 +46,27 @@ function Status:percent()
 		ui.Span(percent):style(style.alt),
 	})
 end
+
+-- Tabs as separate rounded pills like nvim's lualine buffer pills, instead of
+-- yazi's single bar with the active tab inset. Colours: the theme's [tabs].
+function Tabs:redraw()
+	if self.height() < 1 then
+		return {}
+	end
+
+	local style = self:style()
+	local lines, pos = {}, 0
+	local max = math.max(1, math.floor(self._area.w / #cx.tabs) - 3) -- room for caps + gap
+	for i = 1, #cx.tabs do
+		local s = i == cx.tabs.idx and style.active or style.inactive
+		local line = ui.Line({
+			ui.Span(CAP_L):fg(s:bg()),
+			ui.Span(ui.truncate(string.format(" %d %s ", i, cx.tabs[i].name), { max = max })):style(s),
+			ui.Span(CAP_R):fg(s:bg()),
+			ui.Span(" "),
+		})
+		lines[#lines + 1] = line
+		self._offsets[i], pos = pos, pos + line:width() -- for mouse clicks
+	end
+	return ui.Line(lines):area(self._area)
+end

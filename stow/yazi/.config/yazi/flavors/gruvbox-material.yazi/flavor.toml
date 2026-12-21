@@ -19,6 +19,15 @@ select_alt  = { fg = "#d4be98", bg = "#504945" }
 unset_main  = { fg = "#101010", bg = "#d8a657", bold = true }
 unset_alt   = { fg = "#d4be98", bg = "#504945" }
 
+# Tabs as separate pills like nvim's lualine buffer/tab pills (pill_colors in
+# stow/nvim/.../plugins/ui.lua): blue when active, bg_statusline3 otherwise.
+# The pill layout itself is drawn by init.lua's Tabs:redraw.
+[tabs]
+active    = { fg = "#101010", bg = "#7daea3", bold = true }
+inactive  = { fg = "#d4be98", bg = "#504945" }
+sep_inner = { open = "\uE0B6", close = "\uE0B4" }
+sep_outer = { open = "", close = "" }
+
 # Status bar pills: rounded outer caps and a ▓▒░ fade between sections, like
 # lualine (stow/nvim/.../plugins/ui.lua) and the starship prompt. sep_left.close
 # joins mode -> size and ends the left pill; sep_right.open starts the right
