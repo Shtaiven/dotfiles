@@ -15,3 +15,14 @@ wrap       = "no"
 tab_size   = 4
 max_width  = 1200 # bigger image previews than the 600x900 default
 max_height = 1600
+
+# git.yazi: fetch git status for files and folders (setup in init.lua)
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"

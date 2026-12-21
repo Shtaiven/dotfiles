@@ -56,3 +56,16 @@ note = "rebuilds flavors/gruvbox-material.yazi when yazi was upgraded or the Gho
 name = "tmux image passthrough"
 message = "image previews inside tmux need `set -g allow-passthrough on`; install the tmux package or add it to your tmux.conf"
 when_cmd = "[ -e ~/.tmux.conf ] && ! grep -q 'allow-passthrough on' ~/.tmux.conf"
+
+[[command]]
+name = "yazi plugins (git, starship)"
+run = "ya pkg install"
+check_cmd = "d=${XDG_CONFIG_HOME:-$HOME/.config}/yazi/plugins; [ -f $d/git.yazi/main.lua ] && [ -f $d/starship.yazi/main.lua ]"
+requires = ["ya", "git"]
+note = "fetches the plugins pinned in package.toml; init.lua and yazi.toml set them up"
+
+[[program]]
+name = "starship"
+pixi = "starship"
+optional = true
+note = "starship.yazi shows the prompt in yazi's header; without it the header shows the plain path"

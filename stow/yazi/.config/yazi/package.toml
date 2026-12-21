@@ -1,0 +1,12 @@
+[[plugin.deps]]
+use = "yazi-rs/plugins:git"
+rev = "67cefda"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
+
+[[plugin.deps]]
+use = "Rolv-Apneseth/starship"
+rev = "db3526e"
+hash = "31bd1e023226858a6dbb683b54eff1ba"
+
+[flavor]
+deps = []
