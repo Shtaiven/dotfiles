@@ -3,7 +3,7 @@
 #
 # Ghostty sets TERMINFO to the system database, which Debian/Ubuntu lay out by
 # first letter (x/xterm-ghostty). conda-forge's ncurses -- used by anything
-# installed with pixi, e.g. nnn -- looks the entry up by hex code instead
+# installed with pixi, e.g. htop -- looks the entry up by hex code instead
 # (78/xterm-ghostty) and ships no Ghostty entry of its own, so those programs
 # die with "cannot initialize terminal type". ncurses always searches
 # ~/.terminfo as well, and the compiled format is the same in both layouts, so

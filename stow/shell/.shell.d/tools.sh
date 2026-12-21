@@ -203,13 +203,6 @@ options:
 	echo "distant installed on $host ($remote_bin/distant)"
 }
 
-# nnn
-if command -v nnn >/dev/null 2>&1; then
-	export NNN_FIFO="${NNN_FIFO:-/tmp/nnn.fifo}"
-	export NNN_PLUG='p:preview-tui'
-	alias nnn='nnn -d -e -C'
-fi
-
 # yazi: `y` opens it and cds to its last directory on quit (plain `yazi` doesn't)
 if command -v yazi >/dev/null 2>&1; then
 	y() {

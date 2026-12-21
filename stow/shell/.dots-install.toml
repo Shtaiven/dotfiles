@@ -4,7 +4,7 @@ description = "shell-agnostic config: env, aliases and CLI tool init"
 name = "bat"
 bin = ["bat", "batcat"]
 pixi = "bat"
-note = "pager for --help output and the nnn preview pane"
+note = "pager for --help output"
 
 [[program]]
 name = "carapace"
@@ -23,11 +23,6 @@ pixi = "fzf"
 note = "fuzzy finder behind the shell key bindings"
 
 [[program]]
-name = "nnn"
-pixi = "nnn"
-note = "file manager wired up in tools.sh"
-
-[[program]]
 name = "ripgrep"
 bin = ["rg"]
 pixi = "ripgrep"
@@ -42,10 +37,3 @@ name = "cargo"
 manual = "https://rustup.rs"
 optional = true
 note = "only needed to build Rust tooling from source"
-
-[[command]]
-name = "nnn plugins"
-run = "curl -Ls https://raw.githubusercontent.com/jarun/nnn/master/plugins/getplugs | sh"
-check_path = "$XDG_CONFIG_HOME/nnn/plugins/preview-tui"
-requires = ["curl"]
-note = "installs preview-tui, which NNN_PLUG in tools.sh binds"

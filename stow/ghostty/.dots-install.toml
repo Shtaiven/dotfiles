@@ -5,4 +5,4 @@ name = "Ghostty terminfo in ~/.terminfo"
 run = "$DOTFILES_DIR/scripts/installers/ghostty-terminfo.sh"
 check_cmd = "$DOTFILES_DIR/scripts/installers/ghostty-terminfo.sh --check"
 requires = ["infocmp", "tic"]
-note = "conda-forge ncurses (pixi-installed nnn, htop, ...) can't read the system's xterm-ghostty entry and fails with 'cannot initialize terminal type'"
+note = "conda-forge ncurses (pixi-installed htop, ...) can't read the system's xterm-ghostty entry and fails with 'cannot initialize terminal type'"

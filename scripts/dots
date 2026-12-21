@@ -268,14 +268,14 @@ def _confirm(prompt: str) -> bool:
 #   note = "…"
 #
 #   [[command]]                     # arbitrary installer to offer
-#   name = "nnn plugins"            # required
-#   run  = "curl -Ls … | sh"        # required; runs via `sh -c`, with
+#   name = "yazi plugins"           # required
+#   run  = "ya pkg install"         # required; runs via `sh -c`, with
 #                                   # $DOTFILES_DIR and $STOW_DIR available
-#   check_path = "~/.config/nnn/…"  # a path that exists once it is done
+#   check_path = "~/.config/yazi/…" # a path that exists once it is done
 #   check_cmd = "…"                 # a command that exits 0 once it is done
 #                                   # set both and both must pass; set neither
 #                                   # and the command is offered every time
-#   requires = ["curl"]             # binaries needed to run it
+#   requires = ["ya", "git"]        # binaries needed to run it
 #   note = "…"
 #
 #   [[service]]                     # systemd unit shipped by the package

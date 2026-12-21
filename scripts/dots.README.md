@@ -153,12 +153,12 @@ check_path = "~/.zprezto/init.zsh"     # presence probe (default: dest)
 recursive = true                       # clone --recursive
 
 [[command]]                            # an installer to offer
-name = "nnn plugins"
-run = "curl -Ls .../getplugs | sh"     # runs via `sh -c`; $DOTFILES_DIR and
+name = "yazi plugins"
+run = "ya pkg install"                 # runs via `sh -c`; $DOTFILES_DIR and
                                        # $STOW_DIR point at this repo
-check_path = "~/.config/nnn/..."       # a path that exists once it is done
+check_path = "~/.config/yazi/plugins"  # a path that exists once it is done
 check_cmd = "..."                      # a command that exits 0 once it is done
-requires = ["curl"]                    # binaries needed to run it
+requires = ["ya", "git"]               # binaries needed to run it
 
 [[service]]                            # a systemd unit the package ships
 unit = "smile-autopaste.service"
@@ -314,9 +314,10 @@ enabled. Disable those yourself if you mean to.
 | `bat` | bat |
 | `git` | git, delta |
 | `nvim` | nvim |
-| `shell` | bat, carapace, fd, fzf, nnn, ripgrep, zoxide, cargo (manual), nnn plugins |
+| `shell` | bat, carapace, fd, fzf, ripgrep, zoxide, cargo (manual) |
 | `smile` | Smile flatpak, wtype (apt/dnf), `smile-autopaste.service` |
 | `starship` | starship |
+| `yazi` | yazi, the plugins pinned in `package.toml`, the gruvbox-material flavor; optional previewers (ffmpeg, 7zip, poppler, imagemagick, resvg, jq), starship |
 | `tmux` | tmux, fzf |
 | `wezterm` | wezterm (manual) |
 | `logseq` | Logseq flatpak, the plugins pinned in `plugins.edn` |
