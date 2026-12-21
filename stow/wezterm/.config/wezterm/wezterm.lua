@@ -238,7 +238,7 @@ config.keys = {
 
 -- smart-splits appends to config.keys, so it must come after the table above.
 -- It registers nvim-aware move (ALT|hjkl) and resize (CTRL|ALT|hjkl) bindings.
-local ok, smart_splits = pcall(wezterm.plugin.require, "https://github.com/mrjones2014/smart-splits.nvim")
+local ok, smart_splits = pcall(wezterm.plugin.require, "https://github.com/smart-splits-nvim/backend-wezterm")
 if ok then
 	smart_splits.apply_to_config(config, {
 		direction_keys = { "h", "j", "k", "l" },
@@ -246,6 +246,8 @@ if ok then
 			move = "ALT",
 			resize = "CTRL|ALT",
 		},
+		-- matches tmux and smart-splits.nvim, which both wrap by default
+		at_edge = "wrap",
 	})
 end
 
