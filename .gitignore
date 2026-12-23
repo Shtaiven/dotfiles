@@ -10,3 +10,5 @@
 __pycache__
 .uuid
 **/.logseq/graphs/
+# OpenCode keeps the password of its background server here
+stow/opencode/.config/opencode/service.json
