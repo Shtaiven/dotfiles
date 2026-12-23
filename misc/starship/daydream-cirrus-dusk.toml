@@ -164,5 +164,5 @@ style = "inverted fg:bold bright-blue"
 
 [character]
 success_symbol = "[●](bright-blue)"
-error_symbol = "[●](#e78a4e)"
+error_symbol = "[●](bright-red)"
 vicmd_symbol = "[○](bright-blue)"

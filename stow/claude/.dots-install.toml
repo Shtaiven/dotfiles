@@ -1,0 +1,11 @@
+description = "Claude Code settings and the rounded-prompt mod"
+
+[install]
+ignore = ["mods"]
+reason = "Claude Code refuses a mod whose files are symlinks out of its folder, so the command below links each mod's folder whole"
+
+[[command]]
+name = "Claude Code mods"
+run = 'mkdir -p "$HOME/.claude/skills" && for m in "$STOW_DIR"/claude/mods/*/; do m=${m%/}; ln -sfn "$m" "$HOME/.claude/skills/${m##*/}"; done'
+check_cmd = 'for m in "$STOW_DIR"/claude/mods/*/; do m=${m%/}; [ "$(readlink "$HOME/.claude/skills/${m##*/}")" = "$m" ] || exit 1; done'
+note = "loads in every session from ~/.claude/skills; rounded-prompt draws only in fullscreen (/tui fullscreen)"

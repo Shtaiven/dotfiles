@@ -91,7 +91,9 @@ xterm* | rxvt* | screen* | tmux*)
 		printf '%s' "${words[0]##*/}"
 	}
 	__title_skip=true
-	__prompt_begin() { __title_skip=true; }
+	# Runs before starship_precmd, which reads $? for the prompt's error color,
+	# so hand the last command's status on.
+	__prompt_begin() { local status=$?; __title_skip=true; return "$status"; }
 	__prompt_end()   { __set_title "$(__title_prefix)$(__truncate_path "$PWD")"; __title_skip=false; }
 	__preexec_title() {
 		[[ "$__title_skip" == true ]] && return
