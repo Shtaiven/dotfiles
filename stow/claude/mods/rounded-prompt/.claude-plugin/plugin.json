@@ -1,1 +1,1 @@
-{ "name": "rounded-prompt", "version": "0.6.0", "description": "Draws a rounded box around the prompt, colored by permission mode" }
+{ "name": "rounded-prompt", "version": "0.7.0", "description": "Draws a rounded box around the prompt, colored by permission mode, with the session name and folder in its border" }
