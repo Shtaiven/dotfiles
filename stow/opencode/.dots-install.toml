@@ -1,6 +1,10 @@
-description = "OpenCode gruvbox-material theme and rounded-box plugin"
+description = "OpenCode CLI settings, gruvbox-material theme and rounded-box plugin"
+
+[install]
+copy = true
+reason = "OpenCode saves cli.json via atomic rename, which would replace a stow symlink"
 
 [[program]]
 name = "opencode"
 manual = "https://opencode.ai/docs/"
-note = "select the theme with /themes, or theme.name in ~/.config/opencode/cli.json"
+note = "after changing settings in the TUI, run `dots adopt -t opencode ~/.config/opencode` to keep them"
