@@ -11,7 +11,7 @@
     "thinking": "show",
     "markdown": "rendered",
     "grouping": "auto",
-    "verbosity": "medium",
+    "verbosity": "low",
     "image_preview": true
   },
   "tabs": {
