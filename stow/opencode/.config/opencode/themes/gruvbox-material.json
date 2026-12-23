@@ -78,7 +78,7 @@
         }
       },
       "formfield": {
-        "base": "$background.base"
+        "base": "transparent"
       },
       "feedback": {
         "error": {
