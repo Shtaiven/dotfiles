@@ -1,4 +1,4 @@
-description = "OpenCode CLI settings, gruvbox-material theme and rounded-box plugin"
+description = "OpenCode CLI settings, gruvbox-material theme, rounded-box plugin and Claude plan limits in /usage"
 
 [install]
 copy = true
