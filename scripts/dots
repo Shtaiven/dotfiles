@@ -1172,6 +1172,13 @@ def tracked_files(pkg: str) -> set[Path]:
     return {DOTFILES_DIR / rel for rel in res.stdout.split("\0") if rel}
 
 
+def live_paths(pkg: str, tracked: set[Path]) -> list[Path]:
+    """Where the tracked files of a package live under $HOME, minus those stow skips."""
+    ignored = ignore_matcher(pkg)
+    rels = sorted(p.relative_to(STOW_DIR / pkg) for p in tracked)
+    return [TARGET_DIR / rel for rel in rels if not ignored(rel.as_posix())]
+
+
 def _classify_file(
     src: Path, dest: Path, new: list, changed: list, unchanged: list
 ) -> None:
@@ -1367,6 +1374,14 @@ def _resolve_adopt_copy(args: argparse.Namespace, manifest: dict | None) -> bool
 
 
 def cmd_adopt(args: argparse.Namespace) -> int:
+    if not args.files and not args.tracked:
+        print(
+            "Error: name the files to adopt, or pass -t/--tracked to adopt the "
+            "package's tracked files.",
+            file=sys.stderr,
+        )
+        return 2
+
     pkg_path = STOW_DIR / args.package
     dry = getattr(args, "dry_run", False)
 
@@ -1390,6 +1405,7 @@ def cmd_adopt(args: argparse.Namespace) -> int:
                 file=sys.stderr,
             )
             return 1
+    files = args.files or live_paths(args.package, tracked)
 
     if pkg_path.exists() and args.overwrite:
         # The manifest describes the package and is never adopted from $HOME,
@@ -1423,7 +1439,7 @@ def cmd_adopt(args: argparse.Namespace) -> int:
     total_unchanged: list[Path] = []
     total_skipped: list[Path] = []
 
-    for file_path in args.files:
+    for file_path in files:
         src = Path(file_path).expanduser().absolute()
         if not (src.exists() or src.is_symlink()):
             print(f"Warning: '{file_path}' does not exist, skipping.", file=sys.stderr)
@@ -2243,7 +2259,8 @@ def main() -> int:
             "stow/<package> — new or gitignored files in the live directory are\n"
             "left alone. The tracked set comes from the git index, so it works\n"
             "with --overwrite (wipe, then restore just the tracked files from the\n"
-            "host) and with or without --copy.\n"
+            "host) and with or without --copy. Without any files given, it adopts\n"
+            "all tracked files of the package.\n"
             "\n"
             "Copy-managed packages (the reverse of `dots install --copy`) copy\n"
             "live files into stow as real files and skip re-stowing, since the\n"
@@ -2262,7 +2279,8 @@ def main() -> int:
             "  dots adopt -o nvim ~/.config/nvim                # wipe stow/nvim and re-adopt\n"
             "  dots adopt -i tmux ~/.tmux.conf                  # adopt and re-install non-interactively\n"
             "  dots adopt -o cosmic ~/.config/cosmic            # copy-managed per [install] copy = true\n"
-            "  dots adopt -t cosmic ~/.config/cosmic            # refresh only the files already tracked\n"
+            "  dots adopt -t cosmic                             # refresh all files already tracked\n"
+            "  dots adopt -t nvim ~/.config/nvim/lua            # ...only those under a path\n"
             "  dots adopt -c logseq ~/.logseq                   # force copy mode, undeclared package\n"
             "  dots adopt --no-copy cosmic ~/.config/cosmic     # adopt and re-stow as symlinks anyway\n"
         ),
@@ -2271,8 +2289,9 @@ def main() -> int:
     p_adopt.add_argument("package", help="Package name (created if missing)")
     p_adopt.add_argument(
         "files",
-        nargs="+",
-        help="Files/directories under your home to capture into the package",
+        nargs="*",
+        help="Files/directories under your home to capture into the package "
+        "(optional with --tracked)",
     )
     p_adopt.add_argument(
         "-o",

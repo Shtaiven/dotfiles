@@ -69,8 +69,12 @@ flags: `-o --tracked` wipes the package and restores just its tracked files from
 the host, and it works in either copy or symlink mode. Combine with `--dry-run`
 to see exactly what would be skipped.
 
+Paths are optional with `-t`: without any, it adopts all tracked files of the
+package, except those stow skips, like its manifest and README.
+
 ```sh
-dots adopt -t cosmic ~/.config/cosmic  # refresh only what's already tracked
+dots adopt -t cosmic                   # refresh everything already tracked
+dots adopt -t nvim ~/.config/nvim/lua  # ...only what's under a path
 ```
 
 ## Copy mode (`adopt --copy` / `--no-copy`)
@@ -331,7 +335,7 @@ dots install zsh nvim shell     # install several packages
 dots install -y zsh shell       # ...accepting every post-install action
 dots list --not-installed       # what's not linked yet
 dots adopt cosmic ~/.config/cosmic   # pull live changes back into the repo
-dots adopt -t cosmic ~/.config/cosmic  # ...only the files already tracked
+dots adopt -t cosmic            # ...only the files already tracked
 cd "$(dots dir nvim)"           # jump to a package directory
 dots completion zsh >> ~/.zshrc # enable tab-completion
 ```

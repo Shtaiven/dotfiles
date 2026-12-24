@@ -7,7 +7,7 @@ reason = "OpenCode saves cli.json via atomic rename, which would replace a stow 
 [[program]]
 name = "opencode"
 manual = "https://opencode.ai/docs/"
-note = "after changing settings in the TUI, run `dots adopt -t opencode ~/.config/opencode` to keep them"
+note = "after changing settings in the TUI, run `dots adopt -t opencode` to keep them"
 
 [[command]]
 name = "OpenCode Browse"
