@@ -11,5 +11,21 @@
     { "action": "read", "resource": "*id_ed25519*", "effect": "deny" },
     { "action": "read", "resource": "~/.ssh/*", "effect": "deny" },
     { "action": "read", "resource": "~/.aws/*", "effect": "deny" }
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "{env:HOME}",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  }
 }

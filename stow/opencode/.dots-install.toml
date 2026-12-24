@@ -1,4 +1,4 @@
-description = "OpenCode CLI settings, gruvbox-material theme, commands and plugins (rounded boxes, Claude plan limits, MR/PR badge)"
+description = "OpenCode CLI settings, gruvbox-material theme, commands and plugins (rounded boxes, Claude plan limits, MR/PR badge), Browse MCP server"
 
 [install]
 copy = true
@@ -8,3 +8,10 @@ reason = "OpenCode saves cli.json via atomic rename, which would replace a stow 
 name = "opencode"
 manual = "https://opencode.ai/docs/"
 note = "after changing settings in the TUI, run `dots adopt -t opencode ~/.config/opencode` to keep them"
+
+[[command]]
+name = "OpenCode Browse"
+run = "curl -fsSL https://opencode.ai/browse/install | bash -s -- --no-setup"
+check_cmd = '[ -x "$HOME/.local/bin/browse" ]'
+requires = ["curl", "bash"]
+note = "MCP server in opencode.jsonc that drives your browser; on a new machine add the extension (`browse extension`), then connect it with `browse pair`"
