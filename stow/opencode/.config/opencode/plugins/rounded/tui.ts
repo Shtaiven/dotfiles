@@ -3,25 +3,21 @@ import {
   EmbeddedTerminalRenderable,
   RGBA,
   ScrollBoxRenderable,
-  StyledText,
-  TextAttributes,
   TextRenderable,
   Yoga,
-  bg,
-  fg,
 } from "@opentui/core"
-import type { BorderCharacters, OptimizedBuffer, Renderable } from "@opentui/core"
+import type { BorderCharacters, Renderable } from "@opentui/core"
 import { Plugin } from "@opencode/plugin/tui"
 import { getComponentCatalogue } from "@opentui/solid"
 
 /**
  * Draws OpenCode's bar-on-the-left boxes (prompt, messages, questions, toasts), its dialogs, sidebar
- * and the list over the prompt as rounded outlines, and its tabs as the pills of nvim's tabline.
+ * and the list over the prompt as rounded outlines.
  * The empty row under a session is left out. The squares of its working animation become dots, and its terminal pane gets the colors of Ghostty.
  *
  * OpenCode has no setting for this and its own boxes are not part of the plugin API, so an update
  * can change them. The boxes are known by the characters of their border, dialogs by the color of
- * their backdrop, the sidebar and tabs by what is in them; if those change, the plugin finds nothing
+ * their backdrop, the sidebar by what is in it; if those change, the plugin finds nothing
  * and OpenCode looks as it does without it.
  */
 
@@ -87,18 +83,8 @@ const BACKDROP = 150
 const DOTS: Record<string, string> = { "■": "●", "⬝": "·" }
 const dotted = (frames: string[]) => frames.map((frame) => frame.replace(/[■⬝]/g, (square) => DOTS[square]))
 
-/** The ends of a tab, as in lualine's buffers. */
-const PILL_LEFT = "\ue0b6"
-const PILL_RIGHT = "\ue0b4"
-
 /** Whether `node` is one of OpenCode's `kind`; some nodes have no id. */
 const isKind = (node: { id?: string } | undefined, kind: string) => node?.id?.startsWith(kind) ?? false
-
-/** A tab of the horizontal strip starts with the row its animations are drawn on. */
-const isTab = (box: BoxRenderable) => isKind(box.getChildren()[0], "tab_pulse")
-
-/** The button after the tabs that opens a new one. */
-const NEW_TAB = " + "
 
 /** The descriptor of `key`, which can be of a class that `proto` extends. */
 const findProperty = (proto: object | null, key: string): PropertyDescriptor | undefined =>
@@ -132,13 +118,6 @@ const BLACK = "#5a524c"
 /** What OpenCode writes to a terminal to set its 16 colors, its text and its background. */
 const PALETTE = /^(?:\x1b\]4;\d+;#[0-9a-f]{6}\x1b\\){16}\x1b\]10;#[0-9a-f]{6}\x1b\\\x1b\]11;#[0-9a-f]{6}\x1b\\$/
 const isPalette = (data: Uint8Array) => data.length < 512 && PALETTE.test(Buffer.from(data).toString("latin1"))
-
-/** What a tab's status shows now: text, or a frame of its spinner. */
-const glyphOf = (node: Renderable): { text: string; color?: RGBA } | undefined => {
-  if (node instanceof TextRenderable) return { text: node.plainText, color: node.fg as RGBA }
-  const { glyphs, index = 0 } = node as { glyphs?: { char: string }[][]; index?: number }
-  if (glyphs) return { text: (glyphs[index] ?? []).map(({ char }) => char).join("") }
-}
 
 const isBackdrop = (color: unknown): boolean => {
   if (!(color instanceof RGBA)) return false
@@ -249,50 +228,10 @@ export default Plugin.define({
       })
     }
 
-    /** Draws a tab over what OpenCode drew of it, which keeps its own handling of the mouse. */
-    const drawPill = (tab: BoxRenderable, buffer: OptimizedBuffer) => {
-      const [status, title, close] = tab.getChildren()[1]?.getChildren() ?? []
-      if (tab.width < 4 || !status || !(title instanceof TextRenderable)) return
-      const { theme } = context
-      // Only the title of the open tab is bold, or one that is held down.
-      const active = (title.attributes & TextAttributes.BOLD) !== 0
-      const fill = active ? theme.background.action.primary.focused : theme.border.base
-      const text = active ? theme.text.action.primary.focused : theme.hue.neutral[100]
-      const weight = active ? TextAttributes.BOLD : TextAttributes.NONE
-      const { screenX: x, screenY: y, width } = tab
-      buffer.fillRect(x, y, width, 1, fill)
-      const statuses = [status, ...status.getChildren()] as Renderable[]
-      for (const node of statuses) {
-        const glyph = glyphOf(node)
-        if (glyph?.text) buffer.drawText(glyph.text, node.screenX, y, active ? text : (glyph.color ?? text), fill, weight)
-      }
-      const room = Math.min(title.width, x + width - 1 - title.screenX)
-      buffer.drawText(title.plainText.slice(0, Math.max(0, room)), title.screenX, y, text, fill, weight)
-      if (close instanceof TextRenderable && close.plainText) buffer.drawText(close.plainText, close.screenX, y, text, fill)
-      buffer.drawText(PILL_LEFT, x, y, fill, theme.background.base)
-      buffer.drawText(PILL_RIGHT, x + width - 1, y, fill, theme.background.base)
-    }
-
-    const roundTab = (tab: BoxRenderable) => {
-      // Over the rest of the tab, but no larger than its left end, so as not to take the mouse.
-      const pill = new BoxRenderable(context.renderer, {
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 1,
-        height: 1,
-        zIndex: 3,
-        renderAfter: (buffer) => drawPill(tab, buffer),
-      })
-      tab.add(pill)
-      keep(tab, () => pill.destroy())
-    }
-
     /** What is known by its contents, which are there once it gets its background. */
     const applyFilled = (box: BoxRenderable) => {
       if (box.isDestroyed || changed.has(box)) return
-      if (isTab(box)) roundTab(box)
-      else if (isSidebar(box)) outlineSidebar(box)
+      if (isSidebar(box)) outlineSidebar(box)
     }
 
     /** Open at the bottom, where it rests on the prompt's own box. */
@@ -428,7 +367,7 @@ export default Plugin.define({
       set(this: BoxRenderable, color: Color | string | undefined) {
         setBackground.call(this, color)
         if (isBackdrop(color)) queueMicrotask(() => this.isDestroyed || outlineDialog(this))
-        else if (!changed.has(this) && (isTab(this) || isSidebar(this))) queueMicrotask(() => applyFilled(this))
+        else if (!changed.has(this) && isSidebar(this)) queueMicrotask(() => applyFilled(this))
         else
           queueMicrotask(() => {
             if (lists.size > 0) applyRow(this)
@@ -458,29 +397,6 @@ export default Plugin.define({
         set(this: BoxRenderable, value: unknown) {
           setPadding.call(this, value)
           if (value === 1) queueMicrotask(() => closeGap(this))
-        },
-      })
-    }
-
-    // Only hovering gives the button for a new tab a background, which becomes a pill of its three cells.
-    const textBackground = findProperty(TextRenderable.prototype, "bg")
-    if (textBackground?.set) {
-      const setTextBackground = textBackground.set
-      const pills = new WeakSet<TextRenderable>()
-      Object.defineProperty(TextRenderable.prototype, "bg", {
-        ...textBackground,
-        set(this: TextRenderable, color: RGBA | string | undefined) {
-          if (color && this.width === NEW_TAB.length && this.plainText === NEW_TAB && this.parent?.getChildren().some((node) => isBox(node) && isTab(node))) {
-            const { theme } = context
-            const cap = fg(theme.border.base)
-            const plus = bg(theme.border.base)(fg(theme.hue.neutral[100])(NEW_TAB.trim()))
-            pills.add(this)
-            this.content = new StyledText([cap(PILL_LEFT), plus, cap(PILL_RIGHT)])
-          } else if (pills.has(this)) {
-            if (color) return
-            pills.delete(this)
-            this.content = NEW_TAB
-          } else setTextBackground.call(this, color)
         },
       })
     }
@@ -520,8 +436,6 @@ export default Plugin.define({
       if (spinner && frames) Object.defineProperty(spinner, "frames", frames)
       if (ownPadding) Object.defineProperty(proto, "paddingBottom", ownPadding)
       else Reflect.deleteProperty(proto, "paddingBottom")
-      // Uncovers the one of the class it extends.
-      Reflect.deleteProperty(TextRenderable.prototype, "bg")
       EmbeddedTerminalRenderable.prototype.write = write
       for (const [terminal, colors] of terminals) if (colors) write.call(terminal, colors)
       for (const bar of bars) bar.bg = "transparent"
