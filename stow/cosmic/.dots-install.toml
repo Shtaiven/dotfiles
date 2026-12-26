@@ -11,3 +11,9 @@ apt = "papirus-icon-theme"
 dnf = "papirus-icon-theme"
 note = "the Cosmic_irus-Dark icon theme falls back to it for icons COSMIC and Pop lack"
 optional = true
+
+[[command]]
+name = "Papirus folders and COSMIC app icons"
+run = "$DOTFILES_DIR/scripts/installers/cosmic-irus-icons.sh palebrown"
+check_cmd = "$DOTFILES_DIR/scripts/installers/cosmic-irus-icons.sh --check palebrown"
+note = "links them into the Cosmic_irus-Dark icon theme; change the color in both lines to recolor the folders"
