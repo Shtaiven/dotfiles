@@ -3,3 +3,11 @@ description = "COSMIC desktop settings"
 [install]
 copy = true
 reason = "COSMIC saves settings by atomic rename, which replaces a stow symlink with a real file"
+
+[[program]]
+name = "Papirus-Dark icons"
+check_path = "/usr/share/icons/Papirus-Dark/index.theme"
+apt = "papirus-icon-theme"
+dnf = "papirus-icon-theme"
+note = "the Cosmic_irus-Dark icon theme falls back to it for icons COSMIC and Pop lack"
+optional = true

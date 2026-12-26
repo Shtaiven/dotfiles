@@ -326,7 +326,7 @@ enabled. Disable those yourself if you mean to.
 | `wezterm` | wezterm (manual) |
 | `logseq` | Logseq flatpak, the plugins pinned in `plugins.edn` |
 | `zsh` | zsh, Prezto clone |
-| `cosmic` | nothing to install — declares `[install] copy = true` |
+| `cosmic` | Papirus-Dark icons (apt/dnf, optional), `[install] copy = true` |
 
 ## Examples
 

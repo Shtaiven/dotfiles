@@ -1,0 +1,16 @@
+[Icon Theme]
+Name=Cosmic_irus-Dark
+Comment=COSMIC and Pop icons, with Papirus-Dark filling in what they lack
+Inherits=Cosmic,Pop,Papirus-Dark,Adwaita,hicolor
+Example=folder
+FollowsColorScheme=true
+
+# This theme ships no icons, but GTK rejects a theme that lists no directories
+Directories=scalable/apps
+
+[scalable/apps]
+Context=Applications
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
