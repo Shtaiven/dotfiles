@@ -150,6 +150,10 @@ keybind = ctrl+alt+shift+k=resize_split:up,18
 keybind = ctrl+alt+shift+l=resize_split:right,9
 keybind = ctrl+alt+shift+equal=equalize_splits
 
+# Adding alt splits the opposite way from the defaults (e=down, o=right).
+keybind = ctrl+alt+shift+e=new_split:up
+keybind = ctrl+alt+shift+o=new_split:left
+
 # ── Screen Dumps ───────────────────────────────────────────────────────
 keybind = super+ctrl+shift+j=unbind
 keybind = ctrl+shift+d=write_screen_file:paste,plain
