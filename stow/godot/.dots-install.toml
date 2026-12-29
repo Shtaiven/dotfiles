@@ -1,0 +1,12 @@
+description = "Godot (Flatpak): Gruvbox Material code theme and window icons"
+
+[[program]]
+name = "Godot"
+flatpak = "org.godotengine.Godot"
+note = "the theme path and window icons are for the Flatpak version"
+
+[[command]]
+name = "Gruvbox Material code theme"
+run = "install -Dm644 -t ~/.var/app/org.godotengine.Godot/config/godot/text_editor_themes $DOTFILES_DIR/misc/godot/gruvbox-material-dark.tet"
+check_cmd = "cmp -s $DOTFILES_DIR/misc/godot/gruvbox-material-dark.tet ~/.var/app/org.godotengine.Godot/config/godot/text_editor_themes/gruvbox-material-dark.tet"
+note = "select it in Editor Settings > Text Editor > Theme; the UI colors to set by hand are in misc/godot/README.md"

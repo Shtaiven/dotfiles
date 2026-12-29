@@ -1,0 +1,9 @@
+[Desktop Entry]
+# Hidden: only gives windows with this app ID a name and icon.
+Type=Application
+Name=Godot Project Manager
+Exec=flatpak run org.godotengine.Godot
+Icon=org.godotengine.Godot
+Terminal=false
+NoDisplay=true
+StartupWMClass=org.godotengine.ProjectManager

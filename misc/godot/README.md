@@ -2,8 +2,9 @@
 
 Gruvbox Material Dark, matching the nvim, Ghostty and COSMIC themes.
 
-**Code editor:** in the script editor, use File > Theme > Import Theme and pick
-`gruvbox-material-dark.tet`. Godot copies the file, so import it again after changes.
+**Code editor:** `dots install godot` offers to install Godot (Flatpak) and copy the theme.
+Restart Godot, then select `gruvbox-material-dark` in Editor Settings > Text Editor > Theme >
+Color Theme. Run it again after changing the `.tet` file.
 
 **Editor UI:** in Editor Settings > Interface > Theme, set:
 
