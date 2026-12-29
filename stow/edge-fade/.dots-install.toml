@@ -1,0 +1,13 @@
+description = "edge-fade: fading background behind the desktop panel"
+
+[[program]]
+name = "edge-fade"
+manual = "https://github.com/Shtaiven/edge-fade/releases — download the .deb or .rpm, then `sudo apt install ./edge-fade_*_all.deb` or `sudo dnf install ./edge-fade-*.noarch.rpm`"
+note = "needs Python 3.14 (Ubuntu 26.04, Fedora 44); set the panel's background to fully transparent"
+
+[[service]]
+unit = "edge-fade.service"
+scope = "user"
+enable = true
+restart = false
+note = "starts the fade at login; the unit comes with the edge-fade package, and config changes apply without a restart"

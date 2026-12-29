@@ -1,0 +1,10 @@
+# edge-fade settings. Changes apply as soon as this file is saved.
+
+# size = 64  # from the screen edge, in logical pixels; leave out to match the panel
+corner_rounding = 16
+
+[top]
+fade_start = 0.0
+opacity = 1.0
+curve = "smoothstep"
+size = 54
