@@ -15,6 +15,9 @@ Applies to every project. A repo's own CLAUDE.md wins where the two disagree.
 - I often run the apps myself in another terminal while you work. If you haven't verified something,
   say so once, briefly, without a list of things for me to check.
 - Keep explanations, UI text and anything a colleague will read short and plain.
+- Use a table when comparing things on more than 2 points.
+- When an explanation needs spatial or visual reasoning, or walks through a decision, show it with a
+  mermaid-style diagram or ASCII art, or a full image when it's complex enough.
 
 ## Code style
 - I like to rely on linting tools and formatting to keep this consistent for me. When setting up a
