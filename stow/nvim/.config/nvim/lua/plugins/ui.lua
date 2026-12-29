@@ -1,3 +1,19 @@
+-- Same as truncation_length in starship.toml
+local MAX_PATH_PARTS = 3
+
+-- The working directory as starship shows it: from the git repo root, or ~ outside a repo.
+local function short_cwd()
+	local cwd = vim.fn.getcwd()
+	local root = vim.fs.root(cwd, ".git")
+	local path = root and vim.fs.basename(root) .. cwd:sub(#root + 1) or vim.fn.fnamemodify(cwd, ":~")
+
+	local parts = vim.split(path, "/", { trimempty = true })
+	if #parts <= MAX_PATH_PARTS then
+		return path
+	end
+	return table.concat(parts, "/", #parts - MAX_PATH_PARTS + 1)
+end
+
 return {
 	{
 		"nvim-lualine/lualine.nvim",
@@ -26,11 +42,7 @@ return {
 						{ "mode", separator = { left = "", right = "▓▒░" } },
 					},
 					lualine_b = {
-						{
-							function()
-								return vim.fn.fnamemodify(vim.fn.getcwd(), ":~")
-							end,
-						},
+						{ short_cwd },
 					},
 					lualine_c = {
 						{ "branch", color = mid, separator = { right = "" }, draw_empty = true },
