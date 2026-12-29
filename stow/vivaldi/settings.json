@@ -1,0 +1,198 @@
+{
+  "address_bar": {
+    "extensions": {
+      "hidden_extensions": [
+        "hipekcciheckooncpjeljhnekcoolahp",
+        "gcaimhkfmliahedmeklebabdgagipbia",
+        "ghbmnnjooekpmoecnnnilnnbdlolhkhi",
+        "njcgdakjdifgccdgnoiphpnihcfopcmj",
+        "bhlhnicpbhignbdhedgjhgdocnmhomnp"
+      ]
+    },
+    "position": 0,
+    "visible": true
+  },
+  "appearance": {
+    "density": true
+  },
+  "panels": {
+    "as_overlay": {
+      "enabled": true
+    },
+    "elements": [
+      {
+        "id": "PanelBookmarks",
+        "resizable": false,
+        "width": 309
+      },
+      {
+        "id": "PanelReadingList",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelDownloads",
+        "resizable": false,
+        "width": 309
+      },
+      {
+        "id": "PanelHistory",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelNotes",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelWindow",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelTranslate",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelMail",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelCalendar",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelTasks",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelFeeds",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelContacts",
+        "resizable": false,
+        "width": -1
+      },
+      {
+        "id": "PanelSession",
+        "resizable": false,
+        "width": -1
+      }
+    ],
+    "position": 0,
+    "show_toggle": false,
+    "web": {
+      "removed_elements": [
+        {
+          "id": "WEBPANEL_949d4873-deed-4168-b306-92d1848687a5",
+          "mobileMode": true,
+          "title": "Vivaldi Social",
+          "url": "https://social.vivaldi.net/",
+          "zoom": 1
+        },
+        {
+          "id": "WEBPANEL_ckmam0bsw00002y5xoafpww5i",
+          "mobileMode": true,
+          "title": "Vivaldi Help",
+          "url": "https://help.vivaldi.com/",
+          "zoom": 1
+        },
+        {
+          "id": "WEBPANEL_ckn7fhhqx0000hc2roo8jshm4",
+          "mobileMode": true,
+          "title": "Wikipedia",
+          "url": "https://wikipedia.org",
+          "zoom": 1
+        }
+      ]
+    },
+    "window_defaults": {
+      "barVisible": false,
+      "contentVisible": false,
+      "selectedPanel": "PanelBookmarks",
+      "width": 309
+    }
+  },
+  "status_bar": {
+    "display": 1,
+    "minimized": 1
+  },
+  "tabs": {
+    "bar": {
+      "position": 0
+    },
+    "counter_detection": false,
+    "stacking": {
+      "mode": 3
+    },
+    "unread": true
+  },
+  "toolbars": {
+    "navigation": [
+      "Back",
+      "Forward",
+      "Reload",
+      "AddressField",
+      "DownloadButton",
+      "Spacer",
+      "Extensions",
+      "UpdateButton",
+      "AccountButton"
+    ],
+    "panel": [
+      "PanelBookmarks",
+      "PanelDownloads",
+      "PanelHistory",
+      "PanelNotes",
+      "PanelTranslate",
+      "PanelWindow",
+      "PanelReadingList",
+      "Divider",
+      "PanelMail",
+      "PanelContacts",
+      "PanelCalendar",
+      "PanelTasks",
+      "PanelFeeds",
+      "WEBPANEL_ckn7fhhqx0000hc2roo8jshm4",
+      "EXT_PANEL_nngceckbapebfimnlniiiahkandclblb",
+      "EXT_PANEL_ldgfbffkinooeloadekpmfoklnobpien",
+      "PanelWeb",
+      "FlexibleSpacer"
+    ],
+    "status": [
+      "Settings",
+      "BreakMode",
+      "SyncStatus",
+      "MailStatus",
+      "CalendarStatus",
+      "StatusInfo",
+      "VersionInfo",
+      "AutoHideToggle",
+      "CaptureImages",
+      "TilingToggle",
+      "PageActions",
+      "Zoom",
+      "Clock"
+    ],
+    "tabbar_after": [
+      "NewTab",
+      "FlexibleSpacer",
+      "TabButton"
+    ],
+    "tabbar_before": [
+      "WorkspaceButton"
+    ]
+  },
+  "workspaces": {
+    "button": {
+      "show_name": false
+    }
+  }
+}

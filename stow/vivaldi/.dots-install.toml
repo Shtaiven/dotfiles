@@ -1,0 +1,17 @@
+description = "Vivaldi UI settings: density, toolbars, tabs and panels"
+
+[install]
+ignore = ["settings\\.json$", "\\.zip$"]
+reason = "Vivaldi keeps settings in the same file as account tokens, so the command below merges them in instead"
+
+[[program]]
+name = "Vivaldi"
+bin = ["vivaldi", "vivaldi-stable"]
+manual = "https://vivaldi.com/download/"
+note = "log in to Vivaldi Sync for bookmarks, notes, passwords and extensions"
+
+[[command]]
+name = "Vivaldi settings"
+run = "$DOTFILES_DIR/scripts/installers/vivaldi-settings.py"
+check_cmd = "$DOTFILES_DIR/scripts/installers/vivaldi-settings.py --check"
+note = "close Vivaldi first; to save changes made in Vivaldi, run the script with --export"

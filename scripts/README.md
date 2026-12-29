@@ -28,3 +28,5 @@ Small checks wired into `.pre-commit-config.yaml`:
   (`nvim.sh`, `kitty.sh`, `wezterm.sh`, `zellij.sh`, webi packages, `update.sh`).
   `logseq-plugins.py` is called by `stow/logseq/.dots-install.toml`; run it
   directly with `--list`, `--dry-run` or `--force` to manage Logseq plugins.
+  `vivaldi-settings.py` is called by `stow/vivaldi/.dots-install.toml`; run it
+  with `--export` to save the current Vivaldi settings to the repo.
