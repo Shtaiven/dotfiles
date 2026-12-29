@@ -35,6 +35,9 @@ if command -v nvim >/dev/null 2>&1; then
 	alias vim=nvim
 fi
 
+# opencode
+command -v opencode >/dev/null 2>&1 && alias oc=opencode
+
 # delta — override diff
 if command -v delta >/dev/null 2>&1; then
 	alias diff=delta
