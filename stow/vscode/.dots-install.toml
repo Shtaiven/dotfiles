@@ -1,4 +1,4 @@
-description = "VS Code static Gruvbox Material Hard Dark theme (no marketplace extension)"
+description = "VS Code settings, keybindings and static Gruvbox Material Hard themes (no marketplace extension)"
 
 [install]
 ignore = ["extension"]

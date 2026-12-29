@@ -21,8 +21,9 @@ gets two flattened variants.
 set `window.autoDetectColorScheme` and point
 `workbench.preferredDarkColorTheme` / `preferredLightColorTheme` at the labels.
 
-This package stows nothing — `dots list` correctly reports `vscode (0 stowed)`.
-`extension/` is the theme's source, kept out of `$HOME` by `[install] ignore`,
+The package stows only `settings.json` and `keybindings.json`, into
+`~/.config/Code/User`. The repo is public, so keep secrets, home paths and
+project names out of them. `extension/` is the theme's source, kept out of `$HOME` by `[install] ignore`,
 and the manifest's one post-install step zips it into a `.vsix` and hands that
 to `code --install-extension`:
 

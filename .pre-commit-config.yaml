@@ -12,7 +12,12 @@ repos:
         exclude: ^stow/cosmic/
       - id: check-added-large-files
       - id: check-json
-        exclude: ^stow/input-remapper/
+        # VS Code reads its config as JSONC (comments, trailing commas).
+        exclude: |
+          (?x)^(
+            stow/input-remapper/|
+            stow/vscode/\.config/
+          )
       - id: check-toml
       - id: check-yaml
       - id: check-executables-have-shebangs

@@ -1,0 +1,334 @@
+{
+    "terminal.integrated.defaultProfile.windows": "C:\\Program Files\\Git\\bin\\bash.exe -l -i",
+    "git.confirmSync": false,
+    "files.trimTrailingWhitespace": true,
+    "explorer.confirmDelete": false,
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.latex.magic.args": [
+        "%DOC%"
+    ],
+    "editor.minimap.enabled": true,
+    "workbench.list.horizontalScrolling": true,
+    "[plaintext]": {},
+    "remote.SSH.showLoginTerminal": true,
+    "files.associations": {
+        "*.p8": "lua",
+        "**/.i3/config": "i3",
+        "**/i3/config": "i3",
+    },
+    "breadcrumbs.enabled": true,
+    "editor.renderControlCharacters": false,
+    "todo-tree.highlights.defaultHighlight": {
+        "foreground": "#282828",
+        "background": "#d4be98",
+        "iconColour": "#d4be98",
+        "type": "text",
+    },
+    "todo-tree.highlights.customHighlight": {
+        "TODO": {
+            "foreground": "#282828",
+            "background": "#d8a657",
+            "iconColour": "#d8a657",
+            "icon": "check"
+        },
+        "FIXME": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "BUG": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "DEBUG": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "NOTE": {
+            "foreground": "#282828",
+            "background": "#a9b665",
+            "iconColour": "#a9b665",
+            "icon": "note"
+        },
+        "HACK": {
+            "foreground": "#282828",
+            "background": "#a9b665",
+            "iconColour": "#a9b665",
+            "icon": "note"
+        },
+    },
+    "cmake.configureOnOpen": false,
+    "settingsSync.ignoredSettings": [
+        "remote.SSH.configFile",
+        "vscode-neovim.neovimExecutablePaths.linux"
+    ],
+    "git.autofetch": true,
+    "csharp.suppressDotnetInstallWarning": true,
+    "editor.wordWrap": "on",
+    "[latex]": {
+        "editor.formatOnPaste": false,
+        "editor.suggestSelection": "recentlyUsedByPrefix",
+        "editor.rulers": [],
+    },
+    "[bibtex]": {
+        "editor.rulers": [],
+    },
+    "jupyter.askForKernelRestart": false,
+    "jupyter.jupyterCommandLineArguments": [],
+    "editor.fontFamily": "'FiraCode Nerd Font Mono','Fira Code','Fira Mono','Consolas','Droid Sans Mono','Droid Sans Fallback','monospace'",
+    "editor.fontLigatures": false,
+    "todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "DEBUG"
+    ],
+    "editor.renderWhitespace": "boundary",
+    "python.languageServer": "Pylance",
+    "python.linting.pylintArgs": [
+        "--generated-members=numpy.* ,torch.* ,cv2.* , cv.*"
+    ],
+    "[python]": {
+        "editor.semanticHighlighting.enabled": false
+    },
+    "editor.renderLineHighlight": "all",
+    "gruvboxMaterial.darkWorkbench": "high-contrast",
+    "notebook.cellToolbarLocation": {
+        "default": "right",
+        "jupyter-notebook": "left"
+    },
+    "workbench.startupEditor": "newUntitledFile",
+    "workbench.editorAssociations": {
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.ui": "default",
+        "*.ipynb": "jupyter-notebook",
+        "*.pdf": "latex-workshop-pdf-hook",
+        "*.qrc": "qt-core.qrcEditor"
+    },
+    "telemetry.telemetryLevel": "off",
+    "latex-workshop.bibtex-format.sort.enabled": true,
+    "latex-workshop.latex.recipe.default": "lastUsed",
+    "todo-tree.regex.regex": "(//|#|<!--|;|%|/\\*|^|^\\s*(-|\\d+.))\\s*($TAGS)",
+    "security.workspace.trust.untrustedFiles": "open",
+    "redhat.telemetry.enabled": false,
+    "gitlens.currentLine.enabled": false,
+    "workbench.preferredDarkColorTheme": "Gruvbox Material Hard Dark Borderless",
+    "workbench.preferredLightColorTheme": "Gruvbox Material Hard Light Borderless",
+    "jupyter.themeMatplotlibPlots": true,
+    "workbench.colorCustomizations": {
+        "terminal.foreground": "#d4be98",
+        "terminalCursor.foreground": "#d4be98",
+        "terminal.ansiBlack": "#5a524c",
+        "terminal.ansiBlue": "#7daea3",
+        "terminal.ansiBrightBlack": "#928374",
+        "terminal.ansiBrightBlue": "#7daea3",
+        "terminal.ansiBrightCyan": "#89b482",
+        "terminal.ansiBrightGreen": "#a9b665",
+        "terminal.ansiBrightMagenta": "#d3869b",
+        "terminal.ansiBrightRed": "#ea6962",
+        "terminal.ansiBrightWhite": "#d4be98",
+        "terminal.ansiBrightYellow": "#d8a657",
+        "terminal.ansiCyan": "#89b482",
+        "terminal.ansiGreen": "#a9b665",
+        "terminal.ansiMagenta": "#d3869b",
+        "terminal.ansiRed": "#ea6962",
+        "terminal.ansiWhite": "#d4be98",
+        "terminal.ansiYellow": "#d8a657",
+        "terminal.selectionBackground": "#45403d",
+        "separators.classes.borderColor": "#5a524c",
+        "separators.constructors.borderColor": "#5a524c",
+        "separators.enums.borderColor": "#5a524c",
+        "separators.functions.borderColor": "#5a524c",
+        "separators.interfaces.borderColor": "#5a524c",
+        "separators.methods.borderColor": "#5a524c",
+        "separators.namespaces.borderColor": "#5a524c",
+        "separators.structs.borderColor": "#5a524c",
+    },
+    "editor.rulers": [
+        100,
+    ],
+    "editor.inlineSuggest.enabled": true,
+    "github.copilot.enable": {
+        "*": true,
+        "yaml": false,
+        "plaintext": false,
+        "markdown": false,
+        "latex": false,
+        "rust": false
+    },
+    "terminal.integrated.commandsToSkipShell": [
+        "-workbench.action.quickOpen"
+    ],
+    "latex-workshop.view.pdf.color.dark.backgroundColor": "#202020",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "terminal.integrated.inheritEnv": false,
+    "files.autoSave": "afterDelay",
+    "vscode-neovim.mouseSelectionStartVisualMode": true,
+    "[search-result]": {
+        "editor.lineNumbers": "off"
+    },
+    "terminal.external.linuxExec": "wezterm",
+    "terminal.integrated.localEchoStyle": "dim",
+    "python.terminal.activateEnvironment": false,
+    "workbench.productIconTheme": "fluent-icons",
+    "gruvboxMaterial.italicComments": false,
+    "cmake.showOptionsMovedNotification": false,
+    "latex-workshop.latex.autoBuild.interval": 3000,
+    "gitlens.launchpad.indicator.enabled": false,
+    "cmake.pinnedCommands": [
+        "workbench.action.tasks.configureTaskRunner",
+        "workbench.action.tasks.runTask"
+    ],
+    "separators.maxDepth": 2,
+    "editor.minimap.autohide": "mouseover",
+    "gruvboxMaterial.darkContrast": "hard",
+    "gruvboxMaterial.lightWorkbench": "high-contrast",
+    "OcpCadViewer.view.dark": true,
+    "workbench.iconTheme": "gruvbox-material-icons",
+    "material-icon-theme.files.color": "#d4be98",
+    "material-icon-theme.folders.color": "#d4be98",
+    "material-icon-theme.folders.theme": "classic",
+    "material-icon-theme.opacity": 0.9,
+    "gruvbox-material-icons.files.color": "#d4be98",
+    "gruvbox-material-icons.folders.color": "#d4be98",
+    "gruvbox-material-icons.folders.theme": "colorful",
+    "vscode-neovim.neovimExecutablePaths.linux": "nvim",
+    "vscode-neovim.ctrlKeysForInsertMode": [
+        "a",
+        "c",
+        "d",
+        "h",
+        "m",
+        "o",
+        "r",
+        "t",
+        "u",
+        "w"
+    ],
+    "vscode-neovim.ctrlKeysForNormalMode": [
+        "a",
+        "c",
+        "d",
+        "e",
+        "h",
+        "i",
+        "l",
+        "m",
+        "o",
+        "r",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "/",
+        "]",
+        "right",
+        "left",
+        "up",
+        "down",
+        "backspace",
+        "delete"
+    ],
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "liveshare.launcherClient": "visualStudioCode",
+    "errorLens.enabled": false,
+    "git.blame.editorDecoration.enabled": false,
+    "git.blame.statusBarItem.enabled": true,
+    "claudeCode.preferredLocation": "sidebar",
+    "terminal.integrated.initialHint": false,
+    "remoteHub.commitDirectlyWarning": "off",
+    "window.menuStyle": "custom",
+    "window.menuBarVisibility": "visible",
+    "claudeCode.selectedModel": "opus",
+    "chat.disableAIFeatures": true,
+    "terminal.integrated.cursorStyleInactive": "none",
+    "terminal.integrated.cursorStyle": "line",
+    "issueReporter.wizard.enabled": true,
+    "better-todo-tree.general.tags": [
+        "BUG",
+        "HACK",
+        "FIXME",
+        "TODO",
+        "DEBUG"
+    ],
+    "better-todo-tree.highlights.customHighlight": {
+        "TODO": {
+            "foreground": "#282828",
+            "background": "#d8a657",
+            "iconColour": "#d8a657",
+            "icon": "check"
+        },
+        "FIXME": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "BUG": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "DEBUG": {
+            "foreground": "#282828",
+            "background": "#ea6962",
+            "iconColour": "#ea6962",
+            "icon": "bug"
+        },
+        "NOTE": {
+            "foreground": "#282828",
+            "background": "#a9b665",
+            "iconColour": "#a9b665",
+            "icon": "note"
+        },
+        "HACK": {
+            "foreground": "#282828",
+            "background": "#a9b665",
+            "iconColour": "#a9b665",
+            "icon": "note"
+        }
+    },
+    "better-todo-tree.highlights.defaultHighlight": {
+        "foreground": "#282828",
+        "background": "#d4be98",
+        "iconColour": "#d4be98",
+        "type": "text"
+    },
+    "better-todo-tree.regex.regex": "(//|#|<!--|;|%|/\\*|^|^\\s*(-|\\d+.))\\s*($TAGS)",
+    "python.defaultInterpreterPath": "python3",
+    "workbench.shadows": false,
+    "claudeCode.hideOnboarding": true,
+    "workbench.colorTheme": "Gruvbox Material Hard Dark Flat",
+    "yaml.disableSchemaDetection": [
+        "**/docker-compose.yml",
+        "**/docker-compose.yaml",
+        "**/docker-compose.*.yml",
+        "**/docker-compose.*.yaml",
+        "**/compose.yml",
+        "**/compose.yaml",
+        "**/compose.*.yml",
+        "**/compose.*.yaml",
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ]
+}
