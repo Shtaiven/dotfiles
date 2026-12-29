@@ -8,5 +8,16 @@
     enabled: true,
     appid: "Kooha",
     title: ".*"
-  )
+  ),
+  (
+    enabled: true,
+    appid: ".*",
+    title: "^IXON.*"
+  ),
+  // Bitwarden desktop app, or its browser extension popup (matched by extension ID)
+  (
+    enabled: true,
+    appid: "(?i)bitwarden|nngceckbapebfimnlniiiahkandclblb",
+    title: ".*"
+  ),
 ]
