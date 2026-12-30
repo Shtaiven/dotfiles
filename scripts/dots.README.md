@@ -326,7 +326,7 @@ enabled. Disable those yourself if you mean to.
 | `wezterm` | wezterm (manual) |
 | `logseq` | Logseq flatpak, the plugins pinned in `plugins.edn` |
 | `zsh` | zsh, Prezto clone |
-| `cosmic` | Papirus icons (apt/dnf, optional), the links that fill the `Cosmic_irus-Dark` icon theme, `[install] copy = true` |
+| `cosmic` | Papirus icons (apt/dnf, optional), Monochrome Tray (manual), the links that fill the `Cosmic_irus-Dark` icon theme, `[install] copy = true` |
 | `edge-fade` | edge-fade (manual), `edge-fade.service` |
 
 ## Examples

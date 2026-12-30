@@ -4,7 +4,7 @@ Some(([
     "io.github.cosmic_utils.minimon-applet",
 ], [
     "dev.DBrox.CosmicPrivacyIndicator",
-    "com.system76.CosmicAppletStatusArea",
+    "io.github.shtaiven.CosmicExtAppletMonochromeTray",
     "com.system76.CosmicAppletAudio",
     "com.system76.CosmicAppletBluetooth",
     "com.system76.CosmicAppletNetwork",

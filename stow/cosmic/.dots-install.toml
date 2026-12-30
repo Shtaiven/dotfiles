@@ -12,6 +12,12 @@ dnf = "papirus-icon-theme"
 note = "the Cosmic_irus-Dark icon theme falls back to it for icons COSMIC and Pop lack"
 optional = true
 
+[[program]]
+name = "Monochrome Tray"
+bin = "cosmic-ext-applet-monochrome-tray"
+manual = "https://github.com/Shtaiven/cosmic-ext-applet-monochrome-tray/releases — download the .deb or .rpm, then `sudo apt install ./cosmic-ext-applet-monochrome-tray_*_amd64.deb` or `sudo dnf install ./cosmic-ext-applet-monochrome-tray-*.x86_64.rpm`"
+note = "the panel uses it instead of COSMIC's own tray, so there are no tray icons without it"
+
 [[command]]
 name = "Papirus folders and COSMIC app icons"
 run = "$DOTFILES_DIR/scripts/installers/cosmic-irus-icons.sh palebrown"
