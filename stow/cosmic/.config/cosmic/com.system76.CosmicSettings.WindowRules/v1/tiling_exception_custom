@@ -20,4 +20,10 @@
     appid: "(?i)bitwarden|nngceckbapebfimnlniiiahkandclblb",
     title: ".*"
   ),
+  // GPU Screen Recorder (matches both the flatpak ID and the binary name)
+  (
+    enabled: true,
+    appid: "(?i)gpu[-_]screen[-_]recorder",
+    title: ".*"
+  ),
 ]
