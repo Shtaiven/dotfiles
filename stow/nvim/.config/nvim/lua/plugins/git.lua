@@ -10,14 +10,21 @@ return {
 			{ "<leader>gb", "<cmd>Git blame<cr>", desc = "Git blame file" },
 			{ "<leader>gd", "<cmd>Gvdiffsplit<cr>", desc = "Git diff file" },
 			{ "<leader>gzp", "<cmd>Git stash pop<cr>", desc = "Pop latest git stash" },
-			-- :GBrowse needs a per-forge handler; vim-rhubarb below supplies the
-			-- GitHub one. `:` rather than `<cmd>` in visual mode so the '<,'> range
-			-- comes along and the URL points at the selected lines.
+			-- :GBrowse needs a per-forge handler; vim-rhubarb and fugitive-gitlab below
+			-- supply the GitHub and GitLab ones. `:` rather than `<cmd>` in visual mode so
+			-- the '<,'> range comes along and the URL points at the selected lines.
 			{ "<leader>gw", ":GBrowse<cr>", mode = { "n", "x" }, desc = "Open in browser (git remote)" },
 			{ "<leader>gW", ":GBrowse!<cr>", mode = { "n", "x" }, desc = "Copy browser URL (git remote)" },
 		},
 	},
 	"tpope/vim-rhubarb",
+	{
+		"shumphrey/fugitive-gitlab.vim",
+		init = function()
+			-- Only gitlab.com is recognised by default
+			vim.g.fugitive_gitlab_domains = { "https://git.smart-robotics.nl" }
+		end,
+	},
 	{
 		"lewis6991/gitsigns.nvim",
 		opts = {
