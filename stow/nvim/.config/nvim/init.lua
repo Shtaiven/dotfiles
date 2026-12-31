@@ -187,8 +187,6 @@ local function diagnostic_jump(count, severity)
 	end
 end
 
-vim.keymap.set("n", "[d", diagnostic_jump(-1), { desc = "Previous diagnostic" })
-vim.keymap.set("n", "]d", diagnostic_jump(1), { desc = "Next diagnostic" })
 vim.keymap.set("n", "[e", diagnostic_jump(-1, vim.diagnostic.severity.ERROR), { desc = "Previous error" })
 vim.keymap.set("n", "]e", diagnostic_jump(1, vim.diagnostic.severity.ERROR), { desc = "Next error" })
 vim.keymap.set("n", "[w", diagnostic_jump(-1, vim.diagnostic.severity.WARN), { desc = "Previous warning" })
