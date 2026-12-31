@@ -1,0 +1,23 @@
+# Folders fd and ripgrep skip everywhere under ~, including through fzf and nvim.
+# Search them anyway with `--no-ignore`.
+
+# caches and installed packages
+.cache/
+.cargo/
+.npm/
+.pixi/
+.rustup/
+.venv/
+__pycache__/
+node_modules/
+site-packages/
+
+# app data
+/.config/Slack/
+/.config/vivaldi/
+/.local/lib/
+/.local/share/
+/.local/state/
+/.var/
+/.vscode/extensions/
+/snap/
