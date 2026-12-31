@@ -161,9 +161,10 @@ vim.keymap.set("n", "<leader>bo", function()
 		end
 	end
 end, { desc = "Close other buffers (keeps unsaved)" })
--- Positions match the numbers in lualine's tabline
+-- Positions match the numbers in lualine's tabline. Hidden from which-key because
+-- lua/plugins/which-key.lua lists the open buffers under these keys instead.
 for i = 1, 9 do
-	vim.keymap.set("n", "<leader>b" .. i, "<cmd>LualineBuffersJump! " .. i .. "<cr>", { desc = "Go to buffer " .. i })
+	vim.keymap.set("n", "<leader>b" .. i, "<cmd>LualineBuffersJump! " .. i .. "<cr>", { desc = "which_key_ignore" })
 end
 
 -- Lazy keymaps
