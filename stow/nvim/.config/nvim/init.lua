@@ -87,7 +87,7 @@ vim.o.softtabstop = 4
 
 -- Keymaps for better default experience
 -- See `:help vim.keymap.set()`
-vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+vim.keymap.set({ "n", "x" }, "<Space>", "<Nop>", { silent = true })
 
 -- Remap for dealing with word wrap
 vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
@@ -155,11 +155,12 @@ vim.keymap.set("n", "<leader>bb", "<cmd>b#<cr>", { desc = "Last used buffer" })
 vim.keymap.set("n", "<leader>bo", function()
 	local current = vim.api.nvim_get_current_buf()
 	for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
-		if buf.bufnr ~= current and buf.changed == 0 then
+		local is_terminal = vim.bo[buf.bufnr].buftype == "terminal"
+		if buf.bufnr ~= current and buf.changed == 0 and not is_terminal then
 			vim.cmd.bdelete(buf.bufnr)
 		end
 	end
-end, { desc = "Close other buffers (keeps unsaved)" })
+end, { desc = "Close other buffers (keeps unsaved and terminals)" })
 
 -- Lazy keymaps
 vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Open Lazy" })
@@ -173,11 +174,11 @@ vim.keymap.set("n", "<leader>lm", "<cmd>MasonUpdate<cr>", { desc = "Update Mason
 -- mason.nvim has no lazy-load trigger, so `:Mason` exists from startup.
 vim.keymap.set("n", "<leader>lM", "<cmd>Mason<cr>", { desc = "Open Mason" })
 
--- Window keymaps
-vim.keymap.set("n", "<leader>wv", "<C-w>v", { desc = "Split window side by side" })
-vim.keymap.set("n", "<leader>ws", "<C-w>s", { desc = "Split window top and bottom" })
-vim.keymap.set("n", "<leader>wc", "<C-w>c", { desc = "Close window" })
-vim.keymap.set("n", "<leader>wo", "<C-w>o", { desc = "Close other windows" })
+-- Window keymaps (remap so vscode-neovim's own <C-w> maps apply in VSCode)
+vim.keymap.set("n", "<leader>wv", "<C-w>v", { remap = true, desc = "Split window side by side" })
+vim.keymap.set("n", "<leader>ws", "<C-w>s", { remap = true, desc = "Split window top and bottom" })
+vim.keymap.set("n", "<leader>wc", "<C-w>c", { remap = true, desc = "Close window" })
+vim.keymap.set("n", "<leader>wo", "<C-w>o", { remap = true, desc = "Close other windows" })
 
 -- Diagnostic keymaps
 local function diagnostic_jump(count, severity)
@@ -194,51 +195,6 @@ vim.keymap.set("n", "[w", diagnostic_jump(-1, vim.diagnostic.severity.WARN), { d
 vim.keymap.set("n", "]w", diagnostic_jump(1, vim.diagnostic.severity.WARN), { desc = "Next warning" })
 vim.keymap.set("n", "<leader>xe", vim.diagnostic.open_float, { desc = "Show diagnostic under cursor" })
 vim.keymap.set("n", "<leader>xl", vim.diagnostic.setloclist, { desc = "Send diagnostics to location list" })
-
--- [[ Large file guard ]]
--- Treesitter is the dominant cost on large buffers: on an 80k-line file a cold
--- open measured ~740ms and a post-edit reparse of just the visible window ~206ms.
--- Regex syntax costs ~0.13ms/line instead, so over the threshold we hand
--- highlighting back to it. `vim.treesitter.stop()` re-fires the `syntaxset`
--- FileType autocmd, which restores regex syntax for us.
---
--- This MUST be synchronous. Deferring it (vim.schedule/defer_fn) measures the
--- same as no guard at all, because the parse has already been paid by then.
---
--- Two paths start treesitter and both need covering:
---   1. lua/plugins/treesitter.lua's own FileType autocmd (checks big_file itself)
---   2. Neovim's runtime ftplugins for lua/markdown/help/query, which call
---      vim.treesitter.start() directly -- stop() below undoes those.
-local big_file_group = vim.api.nvim_create_augroup("BigFile", { clear = true })
-local BIG_FILE_BYTES = 1024 * 1024
-local BIG_FILE_LINES = 20000
-
--- Size is all we can check before the buffer is read; the line count is a
--- fallback for many-short-lines files that slip under the byte limit.
-vim.api.nvim_create_autocmd("BufReadPre", {
-	group = big_file_group,
-	callback = function(ev)
-		local stat = vim.uv.fs_stat(vim.api.nvim_buf_get_name(ev.buf))
-		if stat and stat.size > BIG_FILE_BYTES then
-			vim.b[ev.buf].big_file = true
-		end
-	end,
-})
-
--- Registered after lazy.nvim setup, so this runs after both the ftplugin and
--- the treesitter.lua autocmd on the same FileType event.
-vim.api.nvim_create_autocmd("FileType", {
-	group = big_file_group,
-	callback = function(ev)
-		if not (vim.b[ev.buf].big_file or vim.api.nvim_buf_line_count(ev.buf) > BIG_FILE_LINES) then
-			return
-		end
-		vim.b[ev.buf].big_file = true
-		vim.treesitter.stop(ev.buf)
-		-- fall back to the ftplugin's indentexpr (e.g. GetLuaIndent())
-		vim.bo[ev.buf].indentexpr = ""
-	end,
-})
 
 -- [[ Highlight on yank ]]
 -- See `:help vim.hl.hl_op()`
@@ -262,6 +218,11 @@ if using_vscode then
 			vscode.with_insert(action(name))
 		end
 	end
+
+	-- vscode-neovim only replaces :qa and :wqa when typed, so call its versions
+	vim.keymap.set("n", "<leader>qq", "<cmd>Qall<cr>", { desc = "Close all editors" })
+	vim.keymap.set("n", "<leader>qa", "<cmd>Wqall<cr>", { desc = "Save and close all editors" })
+	vim.keymap.del("n", "<leader>qX") -- it has no version of :qa!
 
 	-- use vscode notification subsystem
 	vim.notify = vscode.notify

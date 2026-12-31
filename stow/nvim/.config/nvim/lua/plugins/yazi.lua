@@ -12,7 +12,7 @@ return {
 		{ "nvim-lua/plenary.nvim", lazy = true },
 	},
 	keys = {
-		{ "<leader>-", mode = { "n", "v" }, "<cmd>Yazi<cr>", desc = "Yazi at current file" },
+		{ "<leader>-", "<cmd>Yazi<cr>", desc = "Yazi at current file" },
 	},
 	---@type YaziConfig | {}
 	opts = {

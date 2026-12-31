@@ -1,6 +1,12 @@
 return {
 	{ "numToStr/Comment.nvim", opts = {} },
-	"tpope/vim-sleuth",
+	{
+		"tpope/vim-sleuth",
+		init = function()
+			-- Don't guess from neighbouring files: that runs backticks in folder names as commands
+			vim.g.sleuth_neighbor_limit = 0
+		end,
+	},
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		main = "ibl",

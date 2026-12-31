@@ -13,3 +13,8 @@ note = "python language server; Mason can't install it without python3-venv"
 name = "node"
 pixi = "nodejs"
 note = "runs the bash, json, typescript and yaml language servers; Mason installs them with npm"
+
+[[program]]
+name = "tree-sitter"
+pixi = "tree-sitter-cli"
+note = "builds the treesitter parsers (also needs a C compiler)"

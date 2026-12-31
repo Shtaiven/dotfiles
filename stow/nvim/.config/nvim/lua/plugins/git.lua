@@ -1,6 +1,7 @@
 return {
 	{
 		"tpope/vim-fugitive",
+		cond = not vim.g.vscode,
 		-- `cmd` so `:Git`/`:GBrowse` typed by hand work before any fugitive keymap
 		-- has fired (same reason fzf-lua declares `cmd = "FzfLua"`).
 		cmd = { "Git", "GBrowse" },

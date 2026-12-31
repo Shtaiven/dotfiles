@@ -1,7 +1,9 @@
 -- The repo of the current file (or oil folder), wherever nvim was started
 local function git_root()
 	local source = require("oil").get_current_dir() or 0
-	return vim.fs.root(source, ".git") or vim.fn.getcwd()
+	-- ~/.config files are symlinks into the dotfiles repo
+	local real_path = vim.fn.resolve(vim.api.nvim_buf_get_name(0))
+	return vim.fs.root(source, ".git") or vim.fs.root(real_path, ".git") or vim.fn.getcwd()
 end
 
 local function in_home()
@@ -44,18 +46,18 @@ return {
 			{ '<leader>s"', fzf("registers"), desc = "Registers" },
 			{ "<leader>sp", fzf("resume"), desc = "Resume last search" },
 			{ "<leader>fz", fzf("zoxide"), desc = "Zoxide directories" },
-			{ "<leader>gc", fzf("git_commits"), desc = "Git commits" },
-			{ "<leader>gS", fzf("git_status"), desc = "Git status (picker)" },
-			{ "<leader>go", fzf("git_branches"), desc = "Check out git branch" },
-			{ "<leader>gza", fzf("git_stash"), desc = "Apply git stash" },
+			{ "<leader>gc", fzf("git_commits", in_git_root), desc = "Git commits" },
+			{ "<leader>gS", fzf("git_status", in_git_root), desc = "Git status (picker)" },
+			{ "<leader>go", fzf("git_branches", in_git_root), desc = "Check out git branch" },
+			{ "<leader>gza", fzf("git_stash", in_git_root), desc = "Apply git stash" },
 		},
 		config = function()
 			local function dir_or_edit(selected, opts)
-				local path = require("fzf-lua").path.entry_to_file(selected[1], opts).path
-				if path and vim.fn.isdirectory(path) == 1 then
-					require("oil").open(path)
+				local entry = #selected == 1 and require("fzf-lua").path.entry_to_file(selected[1], opts)
+				if entry and vim.fn.isdirectory(entry.path) == 1 then
+					require("oil").open(entry.path)
 				else
-					require("fzf-lua").actions.file_edit(selected, opts)
+					require("fzf-lua").actions.file_edit_or_qf(selected, opts)
 				end
 			end
 
@@ -91,6 +93,10 @@ return {
 			cleanup_delay_ms = 0,
 			buf_options = {
 				buflisted = true,
+			},
+			keymaps = {
+				-- the global <leader>fd can't use oil's `oil://` paths
+				["<leader>fd"] = { "actions.cd", mode = "n" },
 			},
 			view_options = {
 				show_hidden = true,
