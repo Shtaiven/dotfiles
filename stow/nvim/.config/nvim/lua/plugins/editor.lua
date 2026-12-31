@@ -31,7 +31,7 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		event = "VimEnter",
 		keys = {
-			{ "<leader>ft", "<cmd>TodoFzfLua<cr>", desc = "[F]ind [T]odos" },
+			{ "<leader>st", "<cmd>TodoFzfLua<cr>", desc = "Todos" },
 		},
 		opts = {},
 	},

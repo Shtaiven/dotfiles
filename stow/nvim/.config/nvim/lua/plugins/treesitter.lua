@@ -94,10 +94,10 @@ return {
 			end
 
 			-- swap
-			vim.keymap.set("n", "<leader>a", function()
+			vim.keymap.set("n", "<leader>cp", function()
 				swap.swap_next("@parameter.inner")
 			end, { desc = "Swap parameter with next" })
-			vim.keymap.set("n", "<leader>A", function()
+			vim.keymap.set("n", "<leader>cP", function()
 				swap.swap_previous("@parameter.inner")
 			end, { desc = "Swap parameter with previous" })
 

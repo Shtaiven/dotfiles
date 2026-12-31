@@ -6,9 +6,9 @@ return {
 	priority = 1000,
 	dependencies = { "MunifTanjim/nui.nvim" },
 	keys = {
-		{ "<leader>nh", "<cmd>Noice history<cr>", desc = "[N]otification [H]istory" },
-		{ "<leader>nl", "<cmd>Noice last<cr>", desc = "[N]otification [L]ast" },
-		{ "<leader>nd", "<cmd>Noice dismiss<cr>", desc = "[N]otification [D]ismiss" },
+		{ "<leader>nh", "<cmd>Noice history<cr>", desc = "Notification history" },
+		{ "<leader>nl", "<cmd>Noice last<cr>", desc = "Last notification" },
+		{ "<leader>nd", "<cmd>Noice dismiss<cr>", desc = "Dismiss notifications" },
 	},
 	opts = {
 		cmdline = {

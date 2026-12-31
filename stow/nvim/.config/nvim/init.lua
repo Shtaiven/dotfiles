@@ -108,47 +108,48 @@ vim.diagnostic.config({
 })
 
 -- Change directory to current file
-vim.keymap.set("n", "<leader>cd", "<cmd>cd %:h<cr>", { desc = "[C]hange [D]irectory to current file" })
+vim.keymap.set("n", "<leader>fd", "<cmd>cd %:h<cr>", { desc = "Change directory to this file's folder" })
 
 -- Save
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
 
 -- Buffer navigation
-vim.keymap.set("n", "<S-h>", "<cmd>bprev<cr>", { desc = "Prev buffer" })
+vim.keymap.set("n", "<S-h>", "<cmd>bprev<cr>", { desc = "Previous buffer" })
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next buffer" })
 
 -- UI toggles
 vim.keymap.set("n", "<leader>us", function()
 	vim.o.spell = not vim.o.spell
-end, { desc = "[U]I toggle [S]pell" })
+end, { desc = "Toggle spelling" })
 vim.keymap.set("n", "<leader>uw", function()
 	vim.o.wrap = not vim.o.wrap
-end, { desc = "[U]I toggle [W]rap" })
+end, { desc = "Toggle line wrap" })
 vim.keymap.set("n", "<leader>ul", function()
 	vim.o.number = not vim.o.number
-end, { desc = "[U]I toggle [L]ine numbers" })
+end, { desc = "Toggle line numbers" })
+vim.keymap.set("n", "<leader>ud", function()
+	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
+end, { desc = "Toggle inline diagnostics" })
 
 -- Quit keymaps
-vim.keymap.set("n", "<leader>qq", "<cmd>qa<cr>", { desc = "[Q]uit all" })
-vim.keymap.set("n", "<leader>qa", "<cmd>wa|qa<cr>", { desc = "[Q]uit [A]ll & save" })
-vim.keymap.set("n", "<leader>qw", "<cmd>q<cr>", { desc = "[Q]uit [W]indow" })
-vim.keymap.set("n", "<leader>qz", "<cmd>wq<cr>", { desc = "[Q]uit & save (ZZ)" })
-vim.keymap.set("n", "<leader>qx", "<cmd>q!<cr>", { desc = "[Q]uit & discard (ZQ)" })
+vim.keymap.set("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
+vim.keymap.set("n", "<leader>qa", "<cmd>wa|qa<cr>", { desc = "Save all and quit" })
+vim.keymap.set("n", "<leader>qX", "<cmd>qa!<cr>", { desc = "Quit all and discard changes" })
 
 -- Tab keymaps
-vim.keymap.set("n", "<leader>tn", "<cmd>tabnew<cr>", { desc = "[T]ab [N]ew" })
-vim.keymap.set("n", "<leader>tc", "<cmd>tabc<cr>", { desc = "[T]ab [C]lose" })
-vim.keymap.set("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "[T]ab close [O]thers" })
-vim.keymap.set("n", "<leader>tl", "<cmd>tabnext<cr>", { desc = "[T]ab next [L]" })
-vim.keymap.set("n", "<leader>th", "<cmd>tabprev<cr>", { desc = "[T]ab prev [H]" })
+vim.keymap.set("n", "<leader>tn", "<cmd>tabnew<cr>", { desc = "New tab" })
+vim.keymap.set("n", "<leader>tc", "<cmd>tabc<cr>", { desc = "Close tab" })
+vim.keymap.set("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "Close other tabs" })
+vim.keymap.set("n", "<leader>tl", "<cmd>tabnext<cr>", { desc = "Next tab" })
+vim.keymap.set("n", "<leader>th", "<cmd>tabprev<cr>", { desc = "Previous tab" })
 for i = 1, 9 do
-	vim.keymap.set("n", "<leader>t" .. i, "<cmd>tabn " .. i .. "<cr>", { desc = "[T]ab " .. i })
+	vim.keymap.set("n", "<leader>t" .. i, "<cmd>tabn " .. i .. "<cr>", { desc = "Go to tab " .. i })
 end
 
 -- Buffer keymaps
-vim.keymap.set("n", "<leader>bc", "<cmd>bd<cr>", { desc = "[B]uffer [C]lose" })
-vim.keymap.set("n", "<leader>bw", "<cmd>w<cr>", { desc = "[B]uffer [W]rite" })
-vim.keymap.set("n", "<leader>bx", "<cmd>w|bd<cr>", { desc = "[B]uffer save & close" })
+vim.keymap.set("n", "<leader>bc", "<cmd>bd<cr>", { desc = "Close buffer" })
+vim.keymap.set("n", "<leader>bw", "<cmd>w<cr>", { desc = "Save buffer" })
+vim.keymap.set("n", "<leader>bz", "<cmd>w|bd<cr>", { desc = "Save and close buffer" })
 vim.keymap.set("n", "<leader>bn", "<cmd>enew<cr>", { desc = "New buffer" })
 vim.keymap.set("n", "<leader>bl", "<cmd>bnext<cr>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>bh", "<cmd>bprev<cr>", { desc = "Previous buffer" })
@@ -168,22 +169,22 @@ for i = 1, 9 do
 end
 
 -- Lazy keymaps
-vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "[L]azy open" })
-vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<cr>", { desc = "[L]azy [U]pdate" })
-vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "[L]azy [S]ync" })
-vim.keymap.set("n", "<leader>lc", "<cmd>Lazy clean<cr>", { desc = "[L]azy [C]lean" })
+vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Open Lazy" })
+vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<cr>", { desc = "Update plugins" })
+vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "Sync plugins (install, clean, update)" })
+vim.keymap.set("n", "<leader>lc", "<cmd>Lazy clean<cr>", { desc = "Remove unused plugins" })
 -- Artifacts that live outside the plugin repos and so are not covered by `Lazy update`:
 -- treesitter parsers (rebuilt on a tree-sitter ABI bump) and the mason registry.
-vim.keymap.set("n", "<leader>lt", "<cmd>TSUpdate<cr>", { desc = "[L]azy [T]reesitter update" })
-vim.keymap.set("n", "<leader>lm", "<cmd>MasonUpdate<cr>", { desc = "[L]azy [M]ason registry" })
+vim.keymap.set("n", "<leader>lt", "<cmd>TSUpdate<cr>", { desc = "Update Treesitter parsers" })
+vim.keymap.set("n", "<leader>lm", "<cmd>MasonUpdate<cr>", { desc = "Update Mason registry" })
 -- mason.nvim has no lazy-load trigger, so `:Mason` exists from startup.
-vim.keymap.set("n", "<leader>lM", "<cmd>Mason<cr>", { desc = "[L]azy [M]ason UI" })
+vim.keymap.set("n", "<leader>lM", "<cmd>Mason<cr>", { desc = "Open Mason" })
 
 -- Window keymaps
-vim.keymap.set("n", "<leader>wv", "<C-w>v", { desc = "[W]indow split [V]ertical" })
-vim.keymap.set("n", "<leader>wh", "<C-w>s", { desc = "[W]indow split [H]orizontal" })
-vim.keymap.set("n", "<leader>wc", "<C-w>c", { desc = "[W]indow [C]lose" })
-vim.keymap.set("n", "<leader>wo", "<C-w>o", { desc = "[W]indow close [O]thers" })
+vim.keymap.set("n", "<leader>wv", "<C-w>v", { desc = "Split window side by side" })
+vim.keymap.set("n", "<leader>ws", "<C-w>s", { desc = "Split window top and bottom" })
+vim.keymap.set("n", "<leader>wc", "<C-w>c", { desc = "Close window" })
+vim.keymap.set("n", "<leader>wo", "<C-w>o", { desc = "Close other windows" })
 
 -- Diagnostic keymaps
 local function diagnostic_jump(count, severity)
@@ -192,17 +193,14 @@ local function diagnostic_jump(count, severity)
 	end
 end
 
-vim.keymap.set("n", "[d", diagnostic_jump(-1), { desc = "Prev diagnostic" })
+vim.keymap.set("n", "[d", diagnostic_jump(-1), { desc = "Previous diagnostic" })
 vim.keymap.set("n", "]d", diagnostic_jump(1), { desc = "Next diagnostic" })
-vim.keymap.set("n", "[e", diagnostic_jump(-1, vim.diagnostic.severity.ERROR), { desc = "Prev error" })
+vim.keymap.set("n", "[e", diagnostic_jump(-1, vim.diagnostic.severity.ERROR), { desc = "Previous error" })
 vim.keymap.set("n", "]e", diagnostic_jump(1, vim.diagnostic.severity.ERROR), { desc = "Next error" })
-vim.keymap.set("n", "[w", diagnostic_jump(-1, vim.diagnostic.severity.WARN), { desc = "Prev warning" })
+vim.keymap.set("n", "[w", diagnostic_jump(-1, vim.diagnostic.severity.WARN), { desc = "Previous warning" })
 vim.keymap.set("n", "]w", diagnostic_jump(1, vim.diagnostic.severity.WARN), { desc = "Next warning" })
-vim.keymap.set("n", "<leader>ce", vim.diagnostic.open_float, { desc = "[C]ode [E]rror float" })
-vim.keymap.set("n", "<leader>cq", vim.diagnostic.setloclist, { desc = "[C]ode [Q]uickfix list" })
-vim.keymap.set("n", "<leader>ci", function()
-	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
-end, { desc = "[C]ode [I]nline diagnostics toggle" })
+vim.keymap.set("n", "<leader>xe", vim.diagnostic.open_float, { desc = "Show diagnostic under cursor" })
+vim.keymap.set("n", "<leader>xl", vim.diagnostic.setloclist, { desc = "Send diagnostics to location list" })
 
 -- [[ Large file guard ]]
 -- Treesitter is the dominant cost on large buffers: on an 80k-line file a cold
@@ -285,28 +283,28 @@ if using_vscode then
 
 	for _, m in ipairs({
 		-- LSP equivalents
-		{ "gd", "editor.action.revealDefinition", "[G]oto [D]efinition" },
-		{ "gr", "editor.action.goToReferences", "[G]oto [R]eferences" },
-		{ "gI", "editor.action.goToImplementation", "[G]oto [I]mplementation" },
-		{ "gD", "editor.action.peekDeclaration", "[G]oto [D]eclaration" },
-		{ "K", "editor.action.showHover", "Hover Documentation" },
-		{ "<leader>ca", "editor.action.quickFix", "[C]ode [A]ction" },
-		{ "<leader>cr", "editor.action.rename", "[C]ode [R]ename" },
-		{ "<leader>cf", "editor.action.formatDocument", "[C]ode [F]ormat" },
-		{ "<leader>cl", "workbench.action.showCommands", "[C]ommand palette" },
+		{ "gd", "editor.action.revealDefinition", "Go to definition" },
+		{ "grr", "editor.action.goToReferences", "Find references" },
+		{ "gI", "editor.action.goToImplementation", "Go to implementation" },
+		{ "gD", "editor.action.peekDeclaration", "Go to declaration" },
+		{ "K", "editor.action.showHover", "Hover documentation" },
+		{ "<leader>ca", "editor.action.quickFix", "Code action" },
+		{ "<leader>cr", "editor.action.rename", "Rename symbol" },
+		{ "<leader>cf", "editor.action.formatDocument", "Format file" },
+		{ "<leader>cl", "workbench.action.showCommands", "Command palette" },
 		-- Diagnostics
 		{ "]d", "editor.action.marker.nextInFiles", "Next diagnostic" },
-		{ "[d", "editor.action.marker.prevInFiles", "Prev diagnostic" },
+		{ "[d", "editor.action.marker.prevInFiles", "Previous diagnostic" },
 		{ "]e", "editor.action.marker.nextInFiles", "Next error" },
-		{ "[e", "editor.action.marker.prevInFiles", "Prev error" },
+		{ "[e", "editor.action.marker.prevInFiles", "Previous error" },
 		-- Find (fzf-lua equivalents)
-		{ "<leader><space>", "workbench.action.quickOpen", "Find Files" },
-		{ "<leader>ff", "workbench.action.quickOpen", "[F]ind [F]iles" },
-		{ "<leader>fg", "workbench.action.findInFiles", "[F]ind by [G]rep" },
-		{ "<leader>fw", "workbench.action.findInFiles", "[F]ind current [W]ord" },
-		{ "<leader>fb", "workbench.action.showAllEditors", "[F]ind [B]uffers" },
-		{ "<leader>fe", "workbench.view.explorer", "[F]ile [E]xplorer" },
-		{ "<leader>fd", "workbench.actions.view.problems", "[F]ind [D]iagnostics" },
+		{ "<leader><space>", "workbench.action.quickOpen", "Find files" },
+		{ "<leader>ff", "workbench.action.quickOpen", "Find files" },
+		{ "<leader>sg", "workbench.action.findInFiles", "Grep in project" },
+		{ "<leader>sw", "workbench.action.findInFiles", "Word under cursor" },
+		{ "<leader>fb", "workbench.action.showAllEditors", "Open buffers" },
+		{ "<leader>fe", "workbench.view.explorer", "File explorer" },
+		{ "<leader>xx", "workbench.actions.view.problems", "All diagnostics" },
 	}) do
 		vim.keymap.set("n", m[1], action(m[2]), { desc = m[3] })
 	end
