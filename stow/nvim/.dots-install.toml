@@ -8,3 +8,8 @@ pixi = "nvim"
 name = "ty"
 pixi = "ty"
 note = "python language server; Mason can't install it without python3-venv"
+
+[[program]]
+name = "node"
+pixi = "nodejs"
+note = "runs the bash, json, typescript and yaml language servers; Mason installs them with npm"
