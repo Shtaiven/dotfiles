@@ -17,6 +17,7 @@ return {
 				rust_analyzer = {},
 				stylua = {},
 				taplo = {},
+				ts_ls = {},
 				yamlls = {},
 				lua_ls = {
 					Lua = {
@@ -91,6 +92,9 @@ return {
 					client.server_capabilities.documentRangeFormattingProvider = false
 				end,
 			})
+
+			-- Installed with pixi rather than Mason, so it isn't in `servers`
+			vim.lsp.enable("ty")
 
 			require("fidget").setup({
 				notification = {

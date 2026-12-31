@@ -6,14 +6,18 @@
 local ensure_installed = {
 	"bash",
 	"c",
+	"cmake",
 	"cpp",
 	"go",
+	"json",
 	"lua",
 	"python",
 	"rust",
+	"toml",
 	"typescript",
 	"vim",
 	"vimdoc",
+	"yaml",
 }
 
 return {

@@ -3,3 +3,8 @@ description = "Neovim configuration"
 [[program]]
 name = "nvim"
 pixi = "nvim"
+
+[[program]]
+name = "ty"
+pixi = "ty"
+note = "python language server; Mason can't install it without python3-venv"
