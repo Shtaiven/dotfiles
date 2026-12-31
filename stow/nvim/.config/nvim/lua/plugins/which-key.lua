@@ -52,7 +52,6 @@ return {
 			{ "<leader>q", group = "Quit" },
 			{ "<leader>u", group = "UI Toggles" },
 			{ "<leader>n", group = "Notifications" },
-			{ "<leader>r", group = "Remote" },
 			{ "g", group = "Goto" },
 			{ "z", group = "Folds/View" },
 			{ "[", group = "Previous" },

@@ -39,7 +39,6 @@ The dotfiles come with some special commands for remote systems
 ```sh
 dots deploy <user@host>  # deploy your locally installed dotfiles onto a system (you must still run dots install yourself)
 ssht <user@host>  # copy over the local tmux config with TPM modules stripped and open tmux on the remote
-distant-install <user@host>  # install distant.nvim on the remote which allows file editing remotely from nvim using your local config
 ```
 
 ## Recommended Programs
