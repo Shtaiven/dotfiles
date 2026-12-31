@@ -1,9 +1,7 @@
+-- The repo of the current file (or oil folder), wherever nvim was started
 local function git_root()
-	local root = vim.fn.systemlist("git rev-parse --show-toplevel")[1]
-	if vim.v.shell_error ~= 0 then
-		return vim.fn.getcwd()
-	end
-	return root
+	local source = require("oil").get_current_dir() or 0
+	return vim.fs.root(source, ".git") or vim.fn.getcwd()
 end
 
 local function in_home()
