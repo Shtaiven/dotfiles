@@ -53,6 +53,7 @@ return {
 			{ "<leader>t", group = "Tab" },
 			{ "<leader>f", group = "Find/Files" },
 			{ "<leader>s", group = "Search" },
+			{ "<leader>h", group = "Help" },
 			{ "<leader>x", group = "Diagnostics" },
 			{ "<leader>l", group = "Plugins/Tools" },
 			{ "<leader>g", group = "Git" },

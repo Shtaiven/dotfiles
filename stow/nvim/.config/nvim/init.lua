@@ -258,7 +258,7 @@ if using_vscode then
 		{ "<leader>fe", "workbench.view.explorer", "File explorer" },
 		{ "<leader>fr", "workbench.action.openRecent", "Recent files" },
 		{ "<leader>/", "actions.find", "Search in this file" },
-		{ "<leader>sk", "workbench.action.openGlobalKeybindings", "Keymaps" },
+		{ "<leader>hk", "workbench.action.openGlobalKeybindings", "Keymaps" },
 		{ "<leader>xx", "workbench.actions.view.problems", "All diagnostics" },
 		-- Git (fugitive and fzf-lua equivalents)
 		{ "<leader>gs", "workbench.view.scm", "Git status" },
