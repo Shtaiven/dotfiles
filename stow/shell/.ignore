@@ -3,9 +3,9 @@
 
 # caches and installed packages
 .cache/
-.cargo/
+/.cargo/
 .npm/
-.pixi/
+**/.pixi/envs/
 .rustup/
 .venv/
 __pycache__/
