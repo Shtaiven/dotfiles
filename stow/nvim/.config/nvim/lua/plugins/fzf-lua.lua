@@ -6,12 +6,8 @@ local function git_root()
 	return root
 end
 
-local function project_files()
-	return { cwd = git_root(), fd_opts = "--hidden" }
-end
-
-local function home_files()
-	return { cwd = "~", fd_opts = "--hidden" }
+local function in_home()
+	return { cwd = "~" }
 end
 
 local function in_git_root()
@@ -35,10 +31,10 @@ return {
 		-- in git.lua) can lazy-load this plugin; `keys` alone would not.
 		cmd = "FzfLua",
 		keys = {
-			{ "<leader><space>", fzf("files", project_files), desc = "Find files" },
+			{ "<leader><space>", fzf("files", in_git_root), desc = "Find files" },
 			{ "<leader>/", fzf("lgrep_curbuf"), desc = "Search in this file" },
-			{ "<leader>ff", fzf("files", project_files), desc = "Find files" },
-			{ "<leader>fF", fzf("files", home_files), desc = "Find files from home" },
+			{ "<leader>ff", fzf("files", in_git_root), desc = "Find files" },
+			{ "<leader>fF", fzf("files", in_home), desc = "Find files from home" },
 			{ "<leader>fr", fzf("oldfiles"), desc = "Recent files" },
 			{ "<leader>fb", fzf("buffers"), desc = "Open buffers" },
 			{ "<leader>sh", fzf("helptags"), desc = "Help pages" },
@@ -67,9 +63,15 @@ return {
 				"telescope",
 				fzf_colors = true,
 				files = {
+					-- the default plus directories, which dir_or_edit opens in oil
+					fd_opts = "--color=never --type f --type l --type d --exclude .git --exclude .jj",
 					actions = {
 						["default"] = dir_or_edit,
 					},
+				},
+				grep = {
+					hidden = true,
+					rg_opts = '--glob "!.git" --column --line-number --no-heading --color=always --smart-case --max-columns=4096 -e',
 				},
 			})
 		end,
@@ -107,6 +109,7 @@ return {
 	},
 	{
 		"refractalize/oil-git-status.nvim",
+		cond = not vim.g.vscode,
 		dependencies = { "stevearc/oil.nvim" },
 		opts = {},
 	},

@@ -35,7 +35,7 @@ return {
 
 				nmap("<leader>cr", vim.lsp.buf.rename, "Rename symbol")
 				nmap("<leader>ca", vim.lsp.buf.code_action, "Code action")
-				nmap("<leader>cl", "<cmd>LspInfo<cr>", "Language server info")
+				nmap("<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Language server info")
 
 				nmap("gd", vim.lsp.buf.definition, "Go to definition")
 				nmap("grr", fzf.lsp_references, "Find references")

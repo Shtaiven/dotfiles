@@ -125,7 +125,9 @@ vim.keymap.set("n", "<leader>uw", function()
 	vim.o.wrap = not vim.o.wrap
 end, { desc = "Toggle line wrap" })
 vim.keymap.set("n", "<leader>ul", function()
-	vim.o.number = not vim.o.number
+	local show = not vim.o.number
+	vim.o.number = show
+	vim.o.relativenumber = show
 end, { desc = "Toggle line numbers" })
 vim.keymap.set("n", "<leader>ud", function()
 	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
@@ -248,11 +250,11 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- [[ Highlight on yank ]]
--- See `:help vim.hl.on_yank()`
+-- See `:help vim.hl.hl_op()`
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
@@ -304,8 +306,23 @@ if using_vscode then
 		{ "<leader>sw", "workbench.action.findInFiles", "Word under cursor" },
 		{ "<leader>fb", "workbench.action.showAllEditors", "Open buffers" },
 		{ "<leader>fe", "workbench.view.explorer", "File explorer" },
+		{ "<leader>fr", "workbench.action.openRecent", "Recent files" },
+		{ "<leader>/", "actions.find", "Search in this file" },
+		{ "<leader>sk", "workbench.action.openGlobalKeybindings", "Keymaps" },
 		{ "<leader>xx", "workbench.actions.view.problems", "All diagnostics" },
+		-- Git (fugitive and fzf-lua equivalents)
+		{ "<leader>gs", "workbench.view.scm", "Git status" },
+		{ "<leader>go", "git.checkout", "Check out git branch" },
+		{ "<leader>gza", "git.stashApply", "Apply git stash" },
 	}) do
 		vim.keymap.set("n", m[1], action(m[2]), { desc = m[3] })
+	end
+	for i = 1, 9 do
+		vim.keymap.set(
+			"n",
+			"<leader>b" .. i,
+			action("workbench.action.openEditorAtIndex" .. i),
+			{ desc = "Go to buffer " .. i }
+		)
 	end
 end

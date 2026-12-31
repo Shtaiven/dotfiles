@@ -28,6 +28,7 @@ return {
 	{ "lukas-reineke/virt-column.nvim", opts = {} },
 	{
 		"folke/todo-comments.nvim",
+		cond = not vim.g.vscode,
 		dependencies = { "nvim-lua/plenary.nvim" },
 		event = "VimEnter",
 		keys = {
