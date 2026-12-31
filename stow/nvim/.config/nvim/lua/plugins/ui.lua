@@ -31,7 +31,6 @@ return {
 
 			require("lualine").setup({
 				options = {
-					icons_enabled = true,
 					theme = "gruvbox-material",
 					globalstatus = true,
 					component_separators = { left = "   ", right = "   " },
@@ -62,7 +61,6 @@ return {
 							"buffers",
 							mode = 2, -- show position and name, for <leader>b1-9
 							separator = { left = "", right = "" },
-							padding = { left = 1, right = 1 },
 							buffers_color = pill_colors,
 							draw_empty = true,
 							symbols = { alternate_file = "" },
@@ -87,11 +85,9 @@ return {
 			-- Without this, a closed buffer (e.g. the oil buffer cleaned up after opening a
 			-- file from it) keeps rendering as a gray inactive tabline entry for up to a second.
 			vim.api.nvim_create_autocmd({ "DirChanged", "BufDelete", "BufWipeout" }, {
-				callback = function()
-					vim.schedule(function()
-						require("lualine").refresh()
-					end)
-				end,
+				callback = vim.schedule_wrap(function()
+					require("lualine").refresh()
+				end),
 			})
 
 			-- When opening a file from fzf-lua, the buffer ends up unlisted (buflisted=false).
@@ -113,8 +109,6 @@ return {
 	{
 		"brenoprata10/nvim-highlight-colors",
 		opts = {
-			render = "background",
-			enable_named_colors = true,
 			enable_tailwind = true,
 		},
 	},

@@ -8,8 +8,6 @@ return {
 			{ "<leader>gs", "<cmd>Git<cr>", desc = "Git status" },
 			{ "<leader>gb", "<cmd>Git blame<cr>", desc = "Git blame file" },
 			{ "<leader>gd", "<cmd>Gvdiffsplit<cr>", desc = "Git diff file" },
-			{ "<leader>go", "<cmd>FzfLua git_branches<cr>", desc = "Check out git branch" },
-			{ "<leader>gza", "<cmd>FzfLua git_stash<cr>", desc = "Apply git stash" },
 			{ "<leader>gzp", "<cmd>Git stash pop<cr>", desc = "Pop latest git stash" },
 			-- :GBrowse needs a per-forge handler; vim-rhubarb below supplies the
 			-- GitHub one. `:` rather than `<cmd>` in visual mode so the '<,'> range

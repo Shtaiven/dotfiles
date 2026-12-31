@@ -93,13 +93,9 @@ vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
--- Rounded borders for LSP floating windows. Hover/signature borders are passed
--- at the call site now (see the K and <leader>ck maps in lua/plugins/lsp.lua);
--- vim.lsp.with() is deprecated.
 vim.diagnostic.config({
 	float = { border = "rounded" },
-	-- vim.diagnostic.jump() has no float-on-arrival of its own, unlike the
-	-- goto_next()/goto_prev() it replaces; this restores it for every jump.
+	-- Show the diagnostic in a float after every jump
 	jump = {
 		on_jump = function(_, bufnr)
 			vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
@@ -164,11 +160,6 @@ vim.keymap.set("n", "<leader>bo", function()
 		end
 	end
 end, { desc = "Close other buffers (keeps unsaved)" })
--- Positions match the numbers in lualine's tabline. Hidden from which-key because
--- lua/plugins/which-key.lua lists the open buffers under these keys instead.
-for i = 1, 9 do
-	vim.keymap.set("n", "<leader>b" .. i, "<cmd>LualineBuffersJump! " .. i .. "<cr>", { desc = "which_key_ignore" })
-end
 
 -- Lazy keymaps
 vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Open Lazy" })
@@ -268,9 +259,7 @@ if using_vscode then
 	end
 	local function action_in_insert(name)
 		return function()
-			vscode.with_insert(function()
-				vscode.action(name)
-			end)
+			vscode.with_insert(action(name))
 		end
 	end
 

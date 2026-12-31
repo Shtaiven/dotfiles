@@ -25,8 +25,8 @@ return {
 		"ibhagwan/fzf-lua",
 		cond = not vim.g.vscode,
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		-- `cmd` so `:FzfLua ...` from other specs' keymaps (e.g. the git pickers
-		-- in git.lua) can lazy-load this plugin; `keys` alone would not.
+		-- `cmd` so the `:FzfLua ...` keymaps in lsp.lua can lazy-load this plugin;
+		-- `keys` alone would not.
 		cmd = "FzfLua",
 		keys = {
 			{ "<leader><space>", fzf("files", in_git_root), desc = "Find files" },
@@ -46,6 +46,8 @@ return {
 			{ "<leader>fz", fzf("zoxide"), desc = "Zoxide directories" },
 			{ "<leader>gc", fzf("git_commits"), desc = "Git commits" },
 			{ "<leader>gS", fzf("git_status"), desc = "Git status (picker)" },
+			{ "<leader>go", fzf("git_branches"), desc = "Check out git branch" },
+			{ "<leader>gza", fzf("git_stash"), desc = "Apply git stash" },
 		},
 		config = function()
 			local function dir_or_edit(selected, opts)
@@ -79,17 +81,10 @@ return {
 		cond = not vim.g.vscode,
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		keys = {
-			{
-				"<leader>fe",
-				function()
-					require("oil").open()
-				end,
-				desc = "File explorer",
-			},
+			{ "<leader>fe", "<cmd>Oil<cr>", desc = "File explorer" },
 		},
 		lazy = false,
 		opts = {
-			default_file_explorer = true,
 			-- Oil buffers are listed so lualine's tabline shows them while browsing, but oil
 			-- keeps its hidden buffers around for 2s after you open a file from it, leaving a
 			-- gray inactive "Oil" entry in the tabline. Clean them up immediately instead.

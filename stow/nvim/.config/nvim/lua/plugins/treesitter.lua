@@ -1,8 +1,4 @@
--- Migrated to the `main` branch of nvim-treesitter (the `master` branch is archived
--- and incompatible with Neovim 0.12+). The `main` API is completely different:
---   * no `nvim-treesitter.configs` module
---   * highlighting/indent are enabled per-buffer via Neovim's own treesitter runtime
---   * parsers are compiled at install time (needs the `tree-sitter` CLI + a C compiler)
+-- Parsers are compiled at install time (needs the `tree-sitter` CLI and a C compiler)
 local ensure_installed = {
 	"bash",
 	"c",
@@ -27,8 +23,6 @@ return {
 		lazy = false, -- the main branch does not support lazy-loading
 		build = ":TSUpdate",
 		config = function()
-			require("nvim-treesitter").setup()
-
 			-- install() is async and a no-op for already-installed parsers
 			require("nvim-treesitter").install(ensure_installed)
 
@@ -63,9 +57,6 @@ return {
 					vim.cmd("TSUpdate")
 				end,
 			})
-
-			-- NOTE: `incremental_selection` (your old <c-space> mappings) has no
-			-- equivalent on the main branch and was dropped.
 		end,
 	},
 	{
@@ -75,7 +66,6 @@ return {
 		config = function()
 			require("nvim-treesitter-textobjects").setup({
 				select = { lookahead = true },
-				move = { set_jumps = true },
 			})
 
 			local select = require("nvim-treesitter-textobjects.select")
@@ -93,7 +83,7 @@ return {
 			}
 			for lhs, capture in pairs(selects) do
 				vim.keymap.set({ "x", "o" }, lhs, function()
-					select.select_textobject(capture, "textobjects")
+					select.select_textobject(capture)
 				end, { desc = "Select " .. capture })
 			end
 
@@ -115,7 +105,7 @@ return {
 			for fn, maps in pairs(moves) do
 				for lhs, capture in pairs(maps) do
 					vim.keymap.set({ "n", "x", "o" }, lhs, function()
-						move[fn](capture, "textobjects")
+						move[fn](capture)
 					end, { desc = fn .. " " .. capture })
 				end
 			end

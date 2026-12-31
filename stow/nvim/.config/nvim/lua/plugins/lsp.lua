@@ -9,26 +9,20 @@ return {
 		},
 		config = function()
 			local servers = {
-				bashls = {},
-				clangd = {},
-				neocmake = {},
-				jsonls = {},
-				ruff = {},
-				rust_analyzer = {},
-				stylua = {},
-				taplo = {},
-				ts_ls = {},
-				yamlls = {},
-				lua_ls = {
-					Lua = {
-						workspace = { checkThirdParty = false },
-						telemetry = { enable = false },
-					},
-				},
+				"bashls",
+				"clangd",
+				"neocmake",
+				"jsonls",
+				"lua_ls",
+				"ruff",
+				"rust_analyzer",
+				"stylua",
+				"taplo",
+				"ts_ls",
+				"yamlls",
 			}
 
 			local function on_attach(bufnr)
-				local fzf = require("fzf-lua")
 				local function nmap(keys, func, desc)
 					vim.keymap.set("n", keys, func, { buffer = bufnr, desc = desc })
 				end
@@ -38,11 +32,11 @@ return {
 				nmap("<leader>cl", "<cmd>checkhealth vim.lsp<cr>", "Language server info")
 
 				nmap("gd", vim.lsp.buf.definition, "Go to definition")
-				nmap("grr", fzf.lsp_references, "Find references")
+				nmap("grr", "<cmd>FzfLua lsp_references<cr>", "Find references")
 				nmap("gI", vim.lsp.buf.implementation, "Go to implementation")
 				nmap("gy", vim.lsp.buf.type_definition, "Go to type definition")
-				nmap("<leader>ss", fzf.lsp_document_symbols, "Symbols in this file")
-				nmap("<leader>sS", fzf.lsp_workspace_symbols, "Symbols in workspace")
+				nmap("<leader>ss", "<cmd>FzfLua lsp_document_symbols<cr>", "Symbols in this file")
+				nmap("<leader>sS", "<cmd>FzfLua lsp_workspace_symbols<cr>", "Symbols in workspace")
 
 				nmap("K", function()
 					vim.lsp.buf.hover({ border = "rounded" })
@@ -64,13 +58,11 @@ return {
 			end
 
 			require("mason-lspconfig").setup({
-				ensure_installed = vim.tbl_keys(servers),
+				ensure_installed = servers,
 			})
 
 			vim.lsp.config("*", {
-				capabilities = require("cmp_nvim_lsp").default_capabilities(
-					vim.lsp.protocol.make_client_capabilities()
-				),
+				capabilities = require("cmp_nvim_lsp").default_capabilities(),
 			})
 
 			vim.api.nvim_create_autocmd("LspAttach", {
@@ -79,14 +71,14 @@ return {
 				end,
 			})
 
-			for server_name, server_settings in pairs(servers) do
-				if next(server_settings) ~= nil then
-					vim.lsp.config(server_name, { settings = server_settings })
-				end
-			end
-
-			-- lua_ls formats differently from the stylua server, so leave formatting to stylua
 			vim.lsp.config("lua_ls", {
+				settings = {
+					Lua = {
+						workspace = { checkThirdParty = false },
+						telemetry = { enable = false },
+					},
+				},
+				-- lua_ls formats differently from the stylua server, so leave formatting to stylua
 				on_init = function(client)
 					client.server_capabilities.documentFormattingProvider = false
 					client.server_capabilities.documentRangeFormattingProvider = false
