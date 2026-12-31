@@ -15,6 +15,7 @@ return {
 				jsonls = {},
 				ruff = {},
 				rust_analyzer = {},
+				stylua = {},
 				taplo = {},
 				yamlls = {},
 				lua_ls = {
@@ -87,6 +88,14 @@ return {
 					vim.lsp.config(server_name, { settings = server_settings })
 				end
 			end
+
+			-- lua_ls formats differently from the stylua server, so leave formatting to stylua
+			vim.lsp.config("lua_ls", {
+				on_init = function(client)
+					client.server_capabilities.documentFormattingProvider = false
+					client.server_capabilities.documentRangeFormattingProvider = false
+				end,
+			})
 
 			require("fidget").setup({
 				notification = {
