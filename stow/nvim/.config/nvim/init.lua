@@ -167,8 +167,8 @@ vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "Open Lazy" })
 vim.keymap.set("n", "<leader>lu", "<cmd>Lazy update<cr>", { desc = "Update plugins" })
 vim.keymap.set("n", "<leader>ls", "<cmd>Lazy sync<cr>", { desc = "Sync plugins (install, clean, update)" })
 vim.keymap.set("n", "<leader>lc", "<cmd>Lazy clean<cr>", { desc = "Remove unused plugins" })
--- Artifacts that live outside the plugin repos and so are not covered by `Lazy update`:
--- treesitter parsers (rebuilt on a tree-sitter ABI bump) and the mason registry.
+-- Treesitter parsers also update along with their plugin; the mason registry doesn't.
+-- To rebuild a parser that a Neovim upgrade broke, use `:TSInstall! <language>`.
 vim.keymap.set("n", "<leader>lt", "<cmd>TSUpdate<cr>", { desc = "Update Treesitter parsers" })
 vim.keymap.set("n", "<leader>lm", "<cmd>MasonUpdate<cr>", { desc = "Update Mason registry" })
 -- mason.nvim has no lazy-load trigger, so `:Mason` exists from startup.
