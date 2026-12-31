@@ -51,10 +51,12 @@ return {
 					vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
 				end, "Toggle inlay hints")
 
-				nmap("<leader>cf", vim.lsp.buf.format, "Format file")
-				vim.api.nvim_buf_create_user_command(bufnr, "Format", function()
-					vim.lsp.buf.format()
-				end, { desc = "Format current buffer with LSP" })
+				-- Through conform, so it formats the same way as saving
+				local function format()
+					require("conform").format({ lsp_format = "fallback" })
+				end
+				nmap("<leader>cf", format, "Format file")
+				vim.api.nvim_buf_create_user_command(bufnr, "Format", format, { desc = "Format file" })
 			end
 
 			require("mason-lspconfig").setup({
