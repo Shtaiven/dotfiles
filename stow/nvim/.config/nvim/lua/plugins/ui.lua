@@ -60,6 +60,7 @@ return {
 					lualine_a = {
 						{
 							"buffers",
+							mode = 2, -- show position and name, for <leader>b1-9
 							separator = { left = "", right = "" },
 							padding = { left = 1, right = 1 },
 							buffers_color = pill_colors,

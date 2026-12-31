@@ -149,6 +149,22 @@ end
 vim.keymap.set("n", "<leader>bc", "<cmd>bd<cr>", { desc = "[B]uffer [C]lose" })
 vim.keymap.set("n", "<leader>bw", "<cmd>w<cr>", { desc = "[B]uffer [W]rite" })
 vim.keymap.set("n", "<leader>bx", "<cmd>w|bd<cr>", { desc = "[B]uffer save & close" })
+vim.keymap.set("n", "<leader>bn", "<cmd>enew<cr>", { desc = "New buffer" })
+vim.keymap.set("n", "<leader>bl", "<cmd>bnext<cr>", { desc = "Next buffer" })
+vim.keymap.set("n", "<leader>bh", "<cmd>bprev<cr>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>bb", "<cmd>b#<cr>", { desc = "Last used buffer" })
+vim.keymap.set("n", "<leader>bo", function()
+	local current = vim.api.nvim_get_current_buf()
+	for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+		if buf.bufnr ~= current and buf.changed == 0 then
+			vim.cmd.bdelete(buf.bufnr)
+		end
+	end
+end, { desc = "Close other buffers (keeps unsaved)" })
+-- Positions match the numbers in lualine's tabline
+for i = 1, 9 do
+	vim.keymap.set("n", "<leader>b" .. i, "<cmd>LualineBuffersJump! " .. i .. "<cr>", { desc = "Go to buffer " .. i })
+end
 
 -- Lazy keymaps
 vim.keymap.set("n", "<leader>ll", "<cmd>Lazy<cr>", { desc = "[L]azy open" })
