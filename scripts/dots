@@ -950,7 +950,20 @@ def _install_one(
     return 0
 
 
+def _install_programs(pkg: str, assume_yes: bool, manifest: dict | None) -> None:
+    """Run a package's post-install steps without installing its files."""
+    if not manifest:
+        print(f"{pkg}: no {INSTALL_MANIFESTS[0]}, nothing to install")
+        return
+    print(f"Programs for: {pkg}")
+    post_install(pkg, assume_yes=assume_yes, manifest=manifest)
+
+
 def cmd_install(args: argparse.Namespace) -> int:
+    if args.programs and args.no_post:
+        print("Error: --programs and --no-post cannot be combined", file=sys.stderr)
+        return 2
+
     for pkg in args.packages:
         if not (STOW_DIR / pkg).is_dir():
             print(f"Error: package '{pkg}' not found in {STOW_DIR}", file=sys.stderr)
@@ -959,6 +972,9 @@ def cmd_install(args: argparse.Namespace) -> int:
         # Parse once and hand it down: post_install would otherwise re-read the
         # file and repeat any validation warnings.
         manifest = load_manifest(pkg)
+        if args.programs:
+            _install_programs(pkg, args.yes, manifest)
+            continue
         rc = _install_one(
             pkg, _resolve_install_mode(pkg, args, manifest), args, manifest
         )
@@ -1967,12 +1983,13 @@ _dots() {{
             case $words[1] in
                 install)
                     _arguments \\
-                        '(-o --overwrite -a --adopt -c --copy --no-copy)'{{-o,--overwrite}}'[overwrite existing files]' \\
-                        '(-o --overwrite -a --adopt -c --copy --no-copy)'{{-a,--adopt}}'[adopt existing files into dotfiles]' \\
-                        '(-o --overwrite -a --adopt -c --copy --no-copy)'{{-c,--copy}}'[copy files instead of symlinking]' \\
-                        '(-o --overwrite -a --adopt -c --copy --no-copy)--no-copy[ignore a declared copy mode and symlink]' \\
+                        '(-o --overwrite -a --adopt -c --copy --no-copy --programs)'{{-o,--overwrite}}'[overwrite existing files]' \\
+                        '(-o --overwrite -a --adopt -c --copy --no-copy --programs)'{{-a,--adopt}}'[adopt existing files into dotfiles]' \\
+                        '(-o --overwrite -a --adopt -c --copy --no-copy --programs)'{{-c,--copy}}'[copy files instead of symlinking]' \\
+                        '(-o --overwrite -a --adopt -c --copy --no-copy --programs)--no-copy[ignore a declared copy mode and symlink]' \\
                         '(--no-post)'{{-y,--yes}}'[accept every post-install action]' \\
-                        '(-y --yes)--no-post[stow only, skip .dots-install.toml]' \\
+                        '(-y --yes --programs)--no-post[stow only, skip .dots-install.toml]' \\
+                        '(-o --overwrite -a --adopt -c --copy --no-copy --no-post)--programs[post-install only, leave config files alone]' \\
                         '*:package:(${{packages[@]}})'
                     ;;
                 remove|edit)
@@ -2034,7 +2051,7 @@ _dots_bash() {{
     case $subcmd in
         install)
             case $cur in
-                -*) COMPREPLY=($(compgen -W "-o --overwrite -a --adopt -c --copy --no-copy -y --yes --no-post" -- "$cur")) ;;
+                -*) COMPREPLY=($(compgen -W "-o --overwrite -a --adopt -c --copy --no-copy -y --yes --no-post --programs" -- "$cur")) ;;
                 *)  COMPREPLY=($(compgen -W "$packages" -- "$cur")) ;;
             esac ;;
         remove|edit)
@@ -2136,6 +2153,7 @@ def main() -> int:
             "  dots install zsh nvim shell     # install multiple at once\n"
             "  dots install -y zsh shell       # accept every post-install action\n"
             "  dots install --no-post zsh      # symlink only, run no post-install\n"
+            "  dots install --programs zsh     # post-install only, no config files\n"
         ),
         formatter_class=fmt,
     )
@@ -2169,6 +2187,12 @@ def main() -> int:
         "--no-copy",
         action="store_true",
         help="Ignore [install] copy = true and symlink instead, prompting on conflict",
+    )
+    conflict_group.add_argument(
+        "--programs",
+        action="store_true",
+        help=f"Post-install only — apply the package's {INSTALL_MANIFESTS[0]} without "
+        "installing its config files",
     )
     p_install.add_argument(
         "-y",

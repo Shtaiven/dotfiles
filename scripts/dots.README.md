@@ -16,7 +16,7 @@ initial setup. Run `dots checkhealth` to confirm.
 
 | Command | What it does |
 |---|---|
-| `dots install <pkg>…` | Symlink a package's files into `~`, then apply its `.dots-install.toml`. On conflict, prompts to adopt / overwrite (with backup) / skip. `-y` accepts every post-install action, `--no-post` skips them. |
+| `dots install <pkg>…` | Symlink a package's files into `~`, then apply its `.dots-install.toml`. On conflict, prompts to adopt / overwrite (with backup) / skip. `-y` accepts every post-install action, `--no-post` skips them, `--programs` runs only them. |
 | `dots remove <pkg>…` | Remove the symlinks a package created (source files kept). |
 | `dots list [--installed\|--not-installed\|--unmanaged]` | Show every package and its status: `installed`, `not installed`, or `partial`. Copy-mode packages are reported as `copied`/`drifted` against the repo's contents. |
 | `dots adopt <pkg> <path>…` | Capture live files from `~` into a package, then re-stow them as symlinks. `--tracked` limits it to files git already tracks. A package declaring `[install] copy = true` is adopted as copies instead; `--no-copy` opts out. |
@@ -123,6 +123,14 @@ and `adopt --overwrite` paths skip it too.
 Every install is a `[y/N]` prompt that prints the exact command first. `-y` /
 `--yes` accepts them all (useful on a fresh machine), `--no-post` skips the file
 entirely.
+
+`--programs` is the opposite of `--no-post`: it applies the file without
+installing any config files. A `[[service]]` whose unit file comes from the
+package needs a normal `dots install` first.
+
+```sh
+dots install yazi --programs  # offer yazi and its plugins, touch no config
+```
 
 ```toml
 description = "zsh + Prezto"          # shown as the checkhealth section title
