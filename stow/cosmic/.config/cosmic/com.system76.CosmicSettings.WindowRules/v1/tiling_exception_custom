@@ -26,4 +26,9 @@
     appid: "(?i)gpu[-_]screen[-_]recorder",
     title: ".*"
   ),
+  (
+    enabled: true,
+    appid: "^dev\\.luch\\.Luch$",
+    title: ".*"
+  ),
 ]
